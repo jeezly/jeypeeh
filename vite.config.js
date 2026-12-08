@@ -1,12 +1,8 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { existsSync } from 'node:fs';
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  server: {
-    host: true,             // Listen on all network interfaces
-    allowedHosts: true      // Allow all hostnames (skips Host header check)
-  }
-})
-
+  define: { 'import.meta.env.VITE_BOING_VIDEO_AVAILABLE': JSON.stringify(existsSync(new URL('./public/img/work/boing-gameplay.mp4', import.meta.url))) },
+});

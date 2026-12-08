@@ -1,7 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
+import { projects, moreProjects, localizeProject } from "../features/work/projects.js";
+import { useDialogFocus, useMediaQuery } from "../app/UI/accessibility.js";
 
 function Section({ children }) {
   return <section className="scroll-mt-24">{children}</section>;
@@ -11,745 +13,22 @@ function Section({ children }) {
    PROJECT DATA
 ========================================================= */
 
-const projects = [
-  {
-    id: "volts",
-    title: "VOLTS",
-    eyebrow: "Flagship Full-Stack + IoT Ecosystem",
-    year: "2026",
-    accent: "green",
-
-    logo: "/img/volts/volts-logo.png",
-    img: "/img/volts/volts-robot.jpg",
-
-    shots: ["/img/volts/volts-robot2.jpeg"],
-
-    modalHero:
-      "/img/volts/volts-cartel-portfolio.png",
-
-    videos: [
-      {
-        title: "Robot & IoT",
-        src: "/img/volts/volts-iot.mp4",
-      },
-      {
-        title: "Android App",
-        src: "/img/volts/volts-app.mp4",
-      },
-      {
-        title: "Enterprise Web Platform",
-        src: "/img/volts/volts-web.mp4",
-      },
-    ],
-
-    desc:
-      "A complete educational technology ecosystem that connects a physical robotic companion, an Android application, cloud services and an enterprise management platform.",
-
-    story:
-      "VOLTS is an end-to-end technology ecosystem that connects an ESP32 robotic companion, an Android app, cloud services and a complete enterprise platform. It covers Bluetooth interaction, production, inventory, BOM recipes, commercial workflows, licensing, support, auditing and analytics, while keeping an educational and sustainable approach.",
-
-    tools: [
-      "ESP32",
-      "IoT",
-      "Kotlin",
-      "Android",
-      "Bluetooth",
-      "Firebase",
-      "Angular 21",
-      "ASP.NET Core",
-      "MongoDB",
-      "JWT",
-      "RBAC",
-      "ETL",
-    ],
-
-    highlights: [
-      "Physical Robot",
-      "Android Companion",
-      "Enterprise Platform",
-      "Cloud + Analytics",
-      "Sustainable Design",
-    ],
-
-    badges: [
-      {
-        label: "★ Favorite",
-        type: "favorite",
-      },
-      {
-        label: "Most Complete",
-        type: "flagship",
-      },
-      {
-        label: "IoT + App + Web",
-        type: "ecosystem",
-      },
-    ],
-
-    featured: true,
-  },
-
-  {
-    id: "casa-leon",
-    title: "Casa León",
-    eyebrow: "Enterprise ERP + E-Commerce",
-    year: "2026",
-    accent: "forest",
-
-    logo: "/img/work/casa-leon-logo.png",
-    img: "/img/work/casa-leon-hero.png",
-
-    shots: [
-      "/img/work/casa-leon-1.png",
-      "/img/work/casa-leon-2.png",
-      "/img/work/casa-leon-3.png",
-    ],
-
-    desc:
-      "Integrated ERP + e-commerce system for a leather goods factory in León, Guanajuato. Built around production, inventory, purchases, sales, POS, roles, auditability, and scalable architecture.",
-
-    story:
-      "Casa León is an integrated ERP and e-commerce platform designed around the real operational workflow of a leather goods factory in León, Guanajuato. The system connects production, inventory, raw materials, purchases, sales, point-of-sale operations, users, roles and auditability within the same architecture. It also connects internal factory processes with a client-facing e-commerce experience, keeping operational and commercial information structured, traceable and useful for daily decision-making.",
-
-    tools: [
-      "MongoDB",
-      "RBAC",
-      "BOM",
-      "Inventory",
-      "3NF",
-      "Cloud Architecture",
-    ],
-
-    highlights: [
-      "Production",
-      "Inventory",
-      "E-Commerce",
-      "POS",
-      "Auditability",
-      "Scalable Architecture",
-    ],
-
-    badges: [
-      {
-        label: "Web",
-        type: "web",
-      },
-      {
-        label: "ERP",
-        type: "enterprise",
-      },
-    ],
-
-    repo:
-      "https://github.com/IDGS-801-23001542/CasaLeon",
-
-    desktopMode: "casa",
-
-    featured: true,
-  },
-
-  {
-    id: "jpokedex2",
-    title: "jpokedex2",
-    eyebrow: "Cinematic Mobile Experience",
-    year: "2026",
-    accent: "red",
-
-    logo: "/img/pokedexapp.png",
-    img: "/img/work/jpokedex2-hero.png",
-
-    shots: [
-      "/img/work/jpokedex2-1.png",
-      "/img/work/jpokedex2-2.png",
-      "/img/work/jpokedex2-3.png",
-    ],
-
-    desc:
-      "A rebuilt Pokédex experience focused on cinematic mobile UI, nostalgia, HD-2D inspiration, Time Machine modes, animations, and a more premium app feeling.",
-
-    story:
-      "jpokedex2 is a complete reinterpretation of my original Pokédex project, rebuilt as a much more ambitious mobile experience. The goal was not simply to consume Pokémon data, but to create an application with its own visual identity, stronger hierarchy, fluid navigation and a cinematic presentation inspired by Pokémon nostalgia and HD-2D aesthetics. It represents the evolution of my original Pokédex using the design and development experience I have gained since that first version.",
-
-    tools: [
-      "React Native",
-      "PokéAPI",
-      "Animations",
-      "Mobile UI",
-      "HD-2D",
-    ],
-
-    highlights: [
-      "Cinematic UI",
-      "Pokémon Data",
-      "Time Machine",
-      "HD-2D",
-      "Animations",
-      "Mobile UX",
-    ],
-
-    badges: [
-      {
-        label: "Mobile App",
-        type: "mobile",
-      },
-    ],
-
-    repo: "https://github.com/jeezly",
-
-    desktopMode: "carousel",
-    logoScale: 1.05,
-
-    featured: true,
-  },
-];
-
-const moreProjects = [
-  {
-    id: "instaxia",
-    title: "Instaxia",
-    eyebrow: "Brother’s Project",
-    year: "2025",
-    accent: "purple",
-
-    logo: "/img/ryan.png",
-    img: "/img/ryan.png",
-
-    shots: [
-      "/img/work/instaxia-1.png",
-      "/img/work/instaxia-2.png",
-      "/img/work/instaxia-3.png",
-    ],
-
-    desc:
-      "Modern landing page for my brother’s project, with features, pricing, FAQs, responsive layout, and polished presentation.",
-
-    story:
-      "Instaxia is a polished business landing experience created around my brother’s AI-focused project. My contribution centered on translating the product into a clear web experience through responsive sections, feature communication, pricing, FAQs and a consistent visual hierarchy.",
-
-    tools: ["React", "Tailwind", "DaisyUI"],
-
-    highlights: [
-      "Responsive Landing",
-      "Pricing",
-      "FAQs",
-      "AI Product UX",
-      "Visual Direction",
-    ],
-
-    badges: [
-      {
-        label: "Web",
-        type: "web",
-      },
-    ],
-
-    live: "https://instaxia.com",
-
-    desktopMode: "carousel",
-  },
-
-  {
-    id: "vehicle-reports",
-    title: "Vehicle Reports System",
-    eyebrow: "Internship Project",
-    year: "2024",
-    accent: "green",
-
-    logo: "/img/auto.png",
-    img: "/img/auto.png",
-
-    shots: [
-      "/img/work/vehicle-reports-1.png",
-      "/img/work/vehicle-reports-2.png",
-      "/img/work/vehicle-reports-3.png",
-    ],
-
-    desc:
-      "Web platform to centralize vehicle verification reports across multiple branches.",
-
-    story:
-      "Vehicle Reports System was my internship project and one of my first applications built around a real operational need. The platform centralizes vehicle verification reports from multiple branches, organizes access through roles and authentication, and makes report consultation and exports easier for the people working with the data every day.",
-
-    tools: [
-      "React",
-      "Node.js",
-      "MySQL",
-      "JWT",
-      "Tailwind",
-    ],
-
-    highlights: [
-      "Centralized Reports",
-      "Multi-Branch",
-      "Roles",
-      "JWT Auth",
-      "Exports",
-    ],
-
-    badges: [
-      {
-        label: "Web",
-        type: "web",
-      },
-      {
-        label: "Internship",
-        type: "work",
-      },
-    ],
-
-    repo:
-      "https://github.com/jeezly/Centralizaciondereportesautomotriz",
-
-    desktopMode: "reports",
-  },
-
-  {
-    id: "appmedik",
-    title: "AppMedik",
-    eyebrow: "Integrative Project",
-    year: "2023",
-    accent: "pink",
-
-    logo: "/img/appmedik.png",
-    img: "/img/appmedik.png",
-
-    shots: [
-      "/img/work/appmedik-1.png",
-      "/img/work/appmedik-2.png",
-      "/img/work/appmedik-3.png",
-    ],
-
-    desc:
-      "Pediatric mobile app for appointments, medical management, authentication, and backend flow.",
-
-    story:
-      "AppMedik was an integrative mobile project focused on pediatric medical workflows. I worked with appointment-oriented screens, user authentication, backend logic, MongoDB and cloud deployment concepts while learning how a mobile client communicates with services and persistent data.",
-
-    tools: [
-      "Android Studio",
-      "Node.js",
-      "MongoDB",
-      "AWS",
-    ],
-
-    highlights: [
-      "Appointments",
-      "Medical Flows",
-      "Authentication",
-      "MongoDB",
-      "Cloud Backend",
-    ],
-
-    badges: [
-      {
-        label: "Mobile App",
-        type: "mobile",
-      },
-    ],
-
-    repo:
-      "https://github.com/jeezly/AppMedik",
-
-    desktopMode: "carousel",
-    logoScale: 1.75,
-  },
-
-  {
-    id: "pokedex",
-    title: "Pokédex App",
-    eyebrow: "First Pokémon Build",
-    year: "2023",
-    accent: "red",
-
-    logo: "/img/pokedexapp.png",
-    img: "/img/pokedexapp.png",
-
-    shots: [
-      "/img/work/pokedex-1.png",
-      "/img/work/pokedex-2.png",
-      "/img/work/pokedex-3.png",
-    ],
-
-    desc:
-      "Retro Android Pokédex connected to the PokéAPI with search, stats, evolutions, and Pokémon exploration.",
-
-    story:
-      "This was my first serious Pokémon-based Android application before jpokedex2. It connected a retro-inspired mobile interface with PokéAPI data for search, statistics, evolutions and Pokémon exploration. The project helped me understand API consumption, asynchronous requests, navigation and Android UI flows.",
-
-    tools: [
-      "Android Studio",
-      "JavaScript",
-      "PokéAPI",
-    ],
-
-    highlights: [
-      "PokéAPI",
-      "Search",
-      "Stats",
-      "Evolutions",
-      "Retro UI",
-    ],
-
-    badges: [
-      {
-        label: "Mobile App",
-        type: "mobile",
-      },
-    ],
-
-    repo:
-      "https://github.com/jeezly/Pokedex-8-bits-Android-",
-
-    desktopMode: "carousel",
-    logoScale: 1.2,
-  },
-
-  {
-    id: "smartparking",
-    title: "SmartParking",
-    eyebrow: "Real-Time Parking Simulation",
-    year: "2025",
-    accent: "yellow",
-
-    logo: "/img/smartparking.png",
-    img: "/img/smartparking.png",
-
-    shots: [
-      "/img/work/smartparking-1.png",
-      "/img/work/smartparking-2.png",
-      "/img/work/smartparking-3.png",
-    ],
-
-    desc:
-      "Real-time intelligent parking simulation system with probabilistic vehicle flow, analytics, and dynamic monitoring dashboards.",
-
-    story:
-      "SmartParking is a web-based intelligent parking simulator built around a probabilistic vehicle engine. The system simulates vehicle entries and exits, updates parking occupancy in real time and stores historical information for analytics. The project helped me work with dynamic dashboards, frontend/backend synchronization and data visualization using a modular architecture.",
-
-    tools: [
-      "Node.js",
-      "MongoDB",
-      "React",
-      "SchoolProject",
-      "Recharts",
-    ],
-
-    highlights: [
-      "Simulation Engine",
-      "Live Occupancy",
-      "Analytics",
-      "Historical Data",
-      "Dashboard",
-    ],
-
-    badges: [
-      {
-        label: "Web",
-        type: "web",
-      },
-    ],
-
-    repo:
-      "https://github.com/jeezly/smartParking",
-
-    desktopMode: "carousel",
-  },
-
-  {
-    id: "crudandroid",
-    title: "Android Users CRUD",
-    eyebrow: "Android Foundations",
-    year: "2023",
-    accent: "android",
-
-    logo: "/img/crudandroid.png",
-    img: "/img/crudandroid.png",
-
-    shots: [],
-
-    desc:
-      "One of my first Android CRUD builds focused on local user management and SQLite fundamentals.",
-
-    story:
-      "This was one of my earliest Android projects during my TSU stage. It introduced me to native Android development, local persistence and the structure behind basic application workflows. Even though the original screenshots and repository are no longer available, the project was an important step toward understanding how application interfaces connect with persistent data.",
-
-    tools: [
-      "Android Studio",
-      "SQLite",
-    ],
-
-    highlights: [
-      "User Management",
-      "CRUD",
-      "SQLite",
-      "Android UI",
-      "Local Persistence",
-    ],
-
-    badges: [
-      {
-        label: "Mobile App",
-        type: "mobile",
-      },
-    ],
-
-    archive: true,
-  },
-
-  {
-    id: "daq",
-    title: "DAQ Sensor Monitor",
-    eyebrow: "Arduino + Cloud",
-    year: "2023",
-    accent: "blue",
-
-    logo: "/img/daq.png",
-    img: "/img/daq.png",
-
-    shots: [],
-
-    desc:
-      "Early Arduino + cloud monitoring experiment for sensor visualization and environmental data.",
-
-    story:
-      "DAQ Sensor Monitor was one of my early experiments combining physical sensors, Arduino and cloud-connected data visualization. The objective was to collect environmental information from hardware and expose that information through a software interface rather than keeping the data isolated on the device. It introduced me to telemetry concepts, sensor acquisition, hardware/software communication and remote visualization.",
-
-    tools: [
-      "Arduino",
-      "NetBeans",
-      "Dweet.io",
-    ],
-
-    highlights: [
-      "Sensor Acquisition",
-      "Telemetry",
-      "Arduino",
-      "Cloud Data",
-      "Monitoring",
-    ],
-
-    badges: [
-      {
-        label: "IoT",
-        type: "iot",
-      },
-    ],
-
-    archive: true,
-  },
-
-  {
-    id: "zarape",
-    title: "El Zarape CRUD API",
-    eyebrow: "Backend API",
-    year: "2023",
-    accent: "orange",
-
-    logo: "/img/Elzarape.png",
-    img: "/img/Elzarape.png",
-
-    shots: [],
-
-    desc:
-      "Early backend CRUD API project focused on restaurant workflows and REST fundamentals.",
-
-    story:
-      "El Zarape was one of my first projects focused primarily on backend development. The system explored restaurant-oriented workflows through a CRUD API, combining Java application logic with MySQL persistence and REST-style operations. It helped me understand endpoint structure, request and response flows, database interaction and the separation between frontend clients and backend services.",
-
-    tools: [
-      "Java",
-      "MySQL",
-      "Tomcat",
-      "NetBeans",
-    ],
-
-    highlights: [
-      "REST Endpoints",
-      "Restaurant Flow",
-      "MySQL",
-      "CRUD",
-      "Backend Architecture",
-    ],
-
-    badges: [
-      {
-        label: "Backend API",
-        type: "backend",
-      },
-    ],
-
-    archive: true,
-  },
-
-  {
-    id: "portfolio",
-    title: "Portfolio",
-    eyebrow: "Personal Brand",
-    year: "2026",
-    accent: "blue",
-
-    logo:
-      "/img/work/portfolio-logo.png",
-
-    img:
-      "/img/work/portfolio-1.png",
-
-    shots: [
-      "/img/work/portfolio-hero.png",
-    ],
-
-    desc:
-      "This personal site, redesigned into a cinematic, minimal, premium developer portfolio.",
-
-    story:
-      "This portfolio is where I combine software, design, motion, personality, and creative direction into a single product-like experience. I won't include the full repository here… because technically, you're already inside the portfolio.",
-
-    tools: [
-      "React",
-      "Vite",
-      "Tailwind",
-      "DaisyUI",
-    ],
-
-    highlights: [
-      "Responsive Design",
-      "Dark Mode",
-      "Motion",
-      "Personal Branding",
-      "Component Architecture",
-    ],
-
-    badges: [
-      {
-        label: "Web",
-        type: "web",
-      },
-      {
-        label: "Personal",
-        type: "personal",
-      },
-    ],
-
-    desktopMode: "carousel",
-  },
-];
-
-
-const PROJECT_TRANSLATIONS_ES = {
-  volts: {
-    eyebrow: "Ecosistema insignia Full Stack + IoT",
-    desc: "Un ecosistema educativo de tecnología que conecta un compañero robótico físico, una aplicación Android, servicios cloud y una plataforma empresarial de gestión.",
-    story: "VOLTS es un ecosistema tecnológico de extremo a extremo que conecta un compañero robótico con ESP32, una app Android, servicios cloud y una plataforma empresarial completa. Incluye interacción por Bluetooth, producción, inventario, recetas BOM, flujos comerciales, licenciamiento, soporte, auditoría y analítica, manteniendo un enfoque educativo y sostenible.",
-    highlights: ["Robot físico", "Compañero Android", "Plataforma empresarial", "Cloud + Analítica", "Diseño sostenible"],
-    badges: ["★ Favorito", "Más completo", "IoT + App + Web"],
-    videos: ["Robot & IoT", "App Android", "Plataforma web empresarial"],
-  },
-  "casa-leon": {
-    eyebrow: "ERP empresarial + E-Commerce",
-    desc: "Sistema integrado ERP + e-commerce para una fábrica de artículos de piel en León, Guanajuato. Construido alrededor de producción, inventario, compras, ventas, POS, roles, auditoría y arquitectura escalable.",
-    story: "Casa León es una plataforma integrada de ERP y e-commerce diseñada alrededor del flujo operativo real de una fábrica de artículos de piel en León, Guanajuato. El sistema conecta producción, inventario, materias primas, compras, ventas, punto de venta, usuarios, roles y auditoría dentro de una misma arquitectura. También conecta los procesos internos de la fábrica con una experiencia de e-commerce orientada al cliente, manteniendo la información operativa y comercial estructurada, trazable y útil para la toma de decisiones diaria.",
-    highlights: ["Producción", "Inventario", "E-Commerce", "POS", "Auditoría", "Arquitectura escalable"],
-  },
-  jpokedex2: {
-    eyebrow: "Experiencia móvil cinematográfica",
-    desc: "Una experiencia Pokédex reconstruida con enfoque en UI móvil cinematográfica, nostalgia, inspiración HD-2D, modos Time Machine, animaciones y una sensación de app más premium.",
-    story: "jpokedex2 es una reinterpretación completa de mi proyecto Pokédex original, reconstruido como una experiencia móvil mucho más ambiciosa. El objetivo no fue solamente consumir datos de Pokémon, sino crear una aplicación con identidad visual propia, mejor jerarquía, navegación fluida y una presentación cinematográfica inspirada en la nostalgia de Pokémon y la estética HD-2D. Representa la evolución de mi Pokédex original usando la experiencia de diseño y desarrollo que he adquirido desde aquella primera versión.",
-    highlights: ["UI cinematográfica", "Datos de Pokémon", "Time Machine", "HD-2D", "Animaciones", "UX móvil"],
-    badges: ["App móvil"],
-  },
-  instaxia: {
-    eyebrow: "Proyecto de mi hermano",
-    desc: "Landing page moderna para el proyecto de mi hermano, con funcionalidades, precios, preguntas frecuentes, diseño responsivo y una presentación pulida.",
-    story: "Instaxia es una experiencia web de negocio pulida creada alrededor del proyecto de IA de mi hermano. Mi contribución se centró en traducir el producto a una experiencia web clara mediante secciones responsivas, comunicación de funcionalidades, precios, preguntas frecuentes y una jerarquía visual consistente.",
-    highlights: ["Landing responsiva", "Precios", "FAQs", "UX de producto con IA", "Dirección visual"],
-  },
-  "vehicle-reports": {
-    title: "Sistema de Reportes Vehiculares",
-    eyebrow: "Proyecto de estadías",
-    desc: "Plataforma web para centralizar reportes de verificación vehicular de múltiples sucursales.",
-    story: "Vehicle Reports System fue mi proyecto de estadías y una de mis primeras aplicaciones construidas alrededor de una necesidad operativa real. La plataforma centraliza reportes de verificación vehicular de múltiples sucursales, organiza el acceso mediante roles y autenticación, y facilita la consulta y exportación de reportes para las personas que trabajan diariamente con estos datos.",
-    highlights: ["Reportes centralizados", "Múltiples sucursales", "Roles", "Autenticación JWT", "Exportaciones"],
-    badges: ["Web", "Estadías"],
-  },
-  appmedik: {
-    eyebrow: "Proyecto integrador",
-    desc: "Aplicación móvil pediátrica para citas, gestión médica, autenticación y flujo backend.",
-    story: "AppMedik fue un proyecto móvil integrador enfocado en flujos médicos pediátricos. Trabajé con pantallas orientadas a citas, autenticación de usuarios, lógica backend, MongoDB y conceptos de despliegue cloud mientras aprendía cómo un cliente móvil se comunica con servicios y datos persistentes.",
-    highlights: ["Citas", "Flujos médicos", "Autenticación", "MongoDB", "Backend cloud"],
-    badges: ["App móvil"],
-  },
-  pokedex: {
-    eyebrow: "Primera build de Pokémon",
-    desc: "Pokédex retro para Android conectada a PokéAPI con búsqueda, estadísticas, evoluciones y exploración de Pokémon.",
-    story: "Esta fue mi primera aplicación seria de Android basada en Pokémon antes de jpokedex2. Conectó una interfaz móvil de inspiración retro con datos de PokéAPI para búsqueda, estadísticas, evoluciones y exploración de Pokémon. El proyecto me ayudó a comprender consumo de APIs, solicitudes asíncronas, navegación y flujos de UI en Android.",
-    highlights: ["PokéAPI", "Búsqueda", "Estadísticas", "Evoluciones", "UI retro"],
-    badges: ["App móvil"],
-  },
-  smartparking: {
-    eyebrow: "Simulación de estacionamiento en tiempo real",
-    desc: "Sistema inteligente de simulación de estacionamiento en tiempo real con flujo probabilístico de vehículos, analítica y dashboards dinámicos de monitoreo.",
-    story: "SmartParking es un simulador web de estacionamiento inteligente construido alrededor de un motor probabilístico de vehículos. El sistema simula entradas y salidas, actualiza la ocupación en tiempo real y almacena información histórica para analítica. El proyecto me ayudó a trabajar con dashboards dinámicos, sincronización frontend/backend y visualización de datos mediante una arquitectura modular.",
-    highlights: ["Motor de simulación", "Ocupación en vivo", "Analítica", "Datos históricos", "Dashboard"],
-  },
-  crudandroid: {
-    title: "CRUD de Usuarios Android",
-    eyebrow: "Fundamentos de Android",
-    desc: "Uno de mis primeros CRUD en Android, enfocado en gestión local de usuarios y fundamentos de SQLite.",
-    story: "Este fue uno de mis primeros proyectos Android durante mi etapa de TSU. Me introdujo al desarrollo nativo en Android, persistencia local y la estructura detrás de flujos básicos de una aplicación. Aunque las capturas y el repositorio originales ya no están disponibles, el proyecto fue un paso importante para entender cómo las interfaces se conectan con datos persistentes.",
-    highlights: ["Gestión de usuarios", "CRUD", "SQLite", "UI Android", "Persistencia local"],
-    badges: ["App móvil"],
-  },
-  daq: {
-    eyebrow: "Arduino + Cloud",
-    desc: "Experimento temprano de monitoreo con Arduino + cloud para visualización de sensores y datos ambientales.",
-    story: "DAQ Sensor Monitor fue uno de mis primeros experimentos combinando sensores físicos, Arduino y visualización de datos conectada a la nube. El objetivo era recopilar información ambiental desde hardware y exponerla mediante una interfaz de software en lugar de mantener los datos aislados en el dispositivo. Me introdujo a conceptos de telemetría, adquisición de sensores, comunicación hardware/software y visualización remota.",
-    highlights: ["Adquisición de sensores", "Telemetría", "Arduino", "Datos cloud", "Monitoreo"],
-  },
-  zarape: {
-    eyebrow: "API Backend",
-    desc: "Proyecto temprano de API CRUD backend enfocado en flujos de restaurante y fundamentos REST.",
-    story: "El Zarape fue uno de mis primeros proyectos enfocados principalmente en desarrollo backend. El sistema exploró flujos orientados a restaurante mediante una API CRUD, combinando lógica de aplicación en Java con persistencia MySQL y operaciones estilo REST. Me ayudó a comprender la estructura de endpoints, flujos de solicitud y respuesta, interacción con bases de datos y separación entre clientes frontend y servicios backend.",
-    highlights: ["Endpoints REST", "Flujo de restaurante", "MySQL", "CRUD", "Arquitectura backend"],
-  },
-  portfolio: {
-    eyebrow: "Marca personal",
-    desc: "Este sitio personal, rediseñado como un portafolio de desarrollador cinematográfico, minimalista y premium.",
-    story: "Este portafolio es donde combino software, diseño, movimiento, personalidad y dirección creativa en una experiencia que se siente como un producto. No voy a incluir aquí el repositorio completo… porque técnicamente ya estás dentro del portafolio.",
-    highlights: ["Diseño responsivo", "Modo oscuro", "Motion", "Marca personal", "Arquitectura de componentes"],
-    badges: ["Web", "Personal"],
-  },
-};
-
-function localizeProject(project, spanish) {
-  if (!spanish) return project;
-
-  const translation = PROJECT_TRANSLATIONS_ES[project.id];
-  if (!translation) return project;
-
-  return {
-    ...project,
-    title: translation.title || project.title,
-    eyebrow: translation.eyebrow || project.eyebrow,
-    desc: translation.desc || project.desc,
-    story: translation.story || project.story,
-    highlights: translation.highlights || project.highlights,
-    badges: project.badges?.map((badge, index) => ({
-      ...badge,
-      label: translation.badges?.[index] || badge.label,
-    })),
-    videos: project.videos?.map((video, index) => ({
-      ...video,
-      title: translation.videos?.[index] || video.title,
-    })),
-  };
-}
-
 /* =========================================================
    COLORS
 ========================================================= */
 
 function getAccent(accent) {
   switch (accent) {
+    case "sage":
+      return {
+        hex: "#768f7a",
+        text: "text-[#557462] dark:text-[#a7c5ad]",
+        border: "border-[#768f7a]/50",
+        bg: "bg-[#768f7a]/15",
+        soft: "from-[#768f7a]/20",
+        gradient: "from-[#182b22] via-[#315943] to-[#768f7a]",
+      };
+
     case "red":
       return {
         hex: "#ef4444",
@@ -858,6 +137,9 @@ function getAccent(accent) {
 
 function getBadgeStyle(type) {
   switch (type) {
+    case "game":
+      return "border-orange-400/45 bg-orange-400/12 text-orange-500";
+
     case "web":
       return "border-sky-400/45 bg-sky-400/12 text-sky-500";
 
@@ -1029,7 +311,7 @@ function ProjectLogo({
         a.border,
       ].join(" ")}
     >
-      <img
+      <img loading="lazy" decoding="async"
         src={
           project.logo ||
           project.img
@@ -1110,180 +392,58 @@ function CarouselArrow({
    AUTO CAROUSEL
 ========================================================= */
 
-function AutoCarousel({
-  images = [],
-  title,
-  accent = "blue",
-  height =
-    "h-[260px] md:h-[360px]",
-  fit = "contain",
-  arrows = true,
-  dots = true,
-  interval = 3300,
-  padding = true,
-}) {
+function AutoCarousel({ images = [], title, accent = "blue", height = "h-[260px] md:h-[360px]", fit = "contain", arrows = true, dots = true, interval = 3300, padding = true }) {
   const { language } = useLanguage();
   const spanish = language === "es";
-
-  const cleanImages =
-    images.filter(Boolean);
-
-  const [index, setIndex] =
-    useState(0);
-
+  const cleanImages = images.filter(Boolean);
+  const [index, setIndex] = useState(0);
+  const [revision, setRevision] = useState(0);
+  const [visible, setVisible] = useState(() => typeof IntersectionObserver === "undefined");
+  const [pageVisible, setPageVisible] = useState(() => !document.hidden);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const ref = useRef(null);
+  const timer = useRef(null);
+  const count = cleanImages.length;
+  const current = count ? index % count : 0;
   useEffect(() => {
-    setIndex(0);
-  }, [title]);
-
+    const el = ref.current;
+    if (!el || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting && entry.intersectionRatio >= 0.25), {threshold: [0, 0.25]});
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [count]);
   useEffect(() => {
-    if (
-      cleanImages.length <= 1
-    ) {
-      return undefined;
-    }
-
-    const timer =
-      window.setInterval(
-        () => {
-          setIndex(
-            (current) =>
-              (current + 1) %
-              cleanImages.length
-          );
-        },
-        interval
-      );
-
-    return () =>
-      window.clearInterval(
-        timer
-      );
-  }, [
-    cleanImages.length,
-    interval,
-  ]);
-
-  if (!cleanImages.length) {
-    return null;
-  }
-
-  const previous = () => {
-    setIndex(
-      (current) =>
-        current === 0
-          ? cleanImages.length -
-            1
-          : current - 1
-    );
+    const update = () => setPageVisible(!document.hidden);
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
+  useEffect(() => {
+    if (!visible || !pageVisible || reduced || keyboardFocus || count < 2) return;
+    timer.current = window.setTimeout(() => {
+      if (!document.hidden) setIndex(i => (i + 1) % count);
+    }, interval);
+    return () => window.clearTimeout(timer.current);
+  }, [current, revision, visible, pageVisible, reduced, keyboardFocus, count, interval]);
+  if (!count) return null;
+  // Cancel immediately, including clicks on the currently selected dot.
+  const select = (next) => {
+    window.clearTimeout(timer.current);
+    setIndex(next);
+    setRevision(v => v + 1);
   };
-
-  const next = () => {
-    setIndex(
-      (current) =>
-        (current + 1) %
-        cleanImages.length
-    );
-  };
-
-  return (
-    <div
-      className={`relative overflow-hidden ${height}`}
-    >
-      {cleanImages.map(
-        (
-          img,
-          imageIndex
-        ) => (
-          <img
-            key={img}
-            src={img}
-            alt={`${title} ${
-              imageIndex + 1
-            }`}
-            className={[
-              "absolute inset-0",
-              "h-full w-full",
-              "transition-all duration-700",
-
-              fit === "cover"
-                ? "object-cover"
-                : "object-contain",
-
-              padding &&
-              fit !== "cover"
-                ? "p-3 sm:p-4"
-                : "",
-
-              imageIndex ===
-              index
-                ? "opacity-100 scale-100"
-                : "opacity-0 scale-[1.015]",
-            ].join(" ")}
-          />
-        )
-      )}
-
-      {arrows &&
-        cleanImages.length >
-          1 && (
-          <>
-            <CarouselArrow
-              direction="left"
-              onClick={
-                previous
-              }
-              accent={accent}
-              label={spanish ? "Imagen anterior" : "Previous image"}
-            />
-
-            <CarouselArrow
-              direction="right"
-              onClick={next}
-              accent={accent}
-              label={spanish ? "Imagen siguiente" : "Next image"}
-            />
-          </>
-        )}
-
-      {dots &&
-        cleanImages.length >
-          1 && (
-          <div className="absolute bottom-3 left-0 right-0 z-20 flex justify-center gap-1.5">
-            {cleanImages.map(
-              (
-                img,
-                dotIndex
-              ) => (
-                <button
-                  key={img}
-                  type="button"
-                  onClick={() =>
-                    setIndex(
-                      dotIndex
-                    )
-                  }
-                  className={[
-                    "h-1.5 rounded-full",
-                    "bg-white",
-                    "transition-all",
-                    "shadow",
-
-                    dotIndex ===
-                    index
-                      ? "w-6 opacity-100"
-                      : "w-1.5 opacity-40",
-                  ].join(" ")}
-                  aria-label={`${spanish ? "Imagen" : "Image"} ${
-                    dotIndex +
-                    1
-                  }`}
-                />
-              )
-            )}
-          </div>
-        )}
-    </div>
-  );
+  const move = delta => select(i => (i + delta + count) % count);
+  return <div ref={ref} role="group" aria-label={title}
+    onFocusCapture={e => setKeyboardFocus(e.target.matches(":focus-visible"))}
+    onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setKeyboardFocus(false); }}
+    onPointerDown={() => setKeyboardFocus(false)}
+    className={`relative overflow-hidden ${height}`}>
+    <img key={cleanImages[current]} src={cleanImages[current]} loading="lazy" decoding="async" alt={`${title} · ${current + 1}/${count}`} className={`absolute inset-0 h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"} ${padding && fit !== "cover" ? "p-3 sm:p-4" : ""}`} />
+    {arrows && count > 1 && <><CarouselArrow direction="left" onClick={() => move(-1)} accent={accent} label={spanish ? "Imagen anterior" : "Previous image"}/><CarouselArrow direction="right" onClick={() => move(1)} accent={accent} label={spanish ? "Imagen siguiente" : "Next image"}/></>}
+    {dots && count > 1 && <div className="absolute bottom-2 inset-x-0 z-20 flex flex-wrap justify-center items-center gap-1">
+      {cleanImages.map((img,i) => <button key={`${img}-${i}`} type="button" onClick={() => select(i)} aria-label={`${spanish ? "Imagen" : "Image"} ${i+1}`} aria-pressed={i===current} className="grid place-items-center w-6 h-6 rounded-full bg-black/65"><span className={`h-2 rounded-full bg-white ${i===current ? "w-4" : "w-2 opacity-65"}`}/></button>)}
+    </div>}
+  </div>;
 }
 
 /* =========================================================
@@ -1310,19 +470,16 @@ function FeaturedProject({
   /*
     DESKTOP BADGE POSITION:
 
-    VOLTS + jpokedex2:
+    VOLTS + BOING!:
     content left / image right
     => badges left.
 
-    Casa León:
+    MySpa2:
     image left / content right
     => badges right.
   */
 
-  const badgesLeft =
-    project.id === "volts" ||
-    project.id ===
-      "jpokedex2";
+  const badgesLeft = !reverse;
 
   return (
     <article
@@ -1362,8 +519,8 @@ function FeaturedProject({
 
           /*
             Desktop:
-            VOLTS / jpokedex2 => izquierda.
-            Casa León => derecha.
+            VOLTS / BOING! => izquierda.
+            MySpa2 => derecha.
           */
           badgesLeft
             ? "md:left-6 md:right-auto md:top-6"
@@ -1529,7 +686,7 @@ function FeaturedProject({
                 ? "h-[210px]"
                 : "h-[260px] md:h-[360px]"
             }
-            arrows={false}
+            arrows
             fit="contain"
           />
         </div>
@@ -1540,283 +697,28 @@ function FeaturedProject({
 
 /* =========================================================
    MOBILE FEATURED CAROUSEL
-   VOLTS / CASA LEÓN / jpokedex2
+   VOLTS / MySpa2 / BOING!
 
    - Smooth horizontal slide
    - Autoplay resets after every manual change
    - No abrupt remounting
 ========================================================= */
 
-function MobileFeaturedCarousel({
-  projects,
-  onOpen,
-}) {
-  const { language } = useLanguage();
-  const spanish = language === "es";
-
-  const [index, setIndex] =
-    useState(0);
-
-  /*
-    IMPORTANT:
-    The timer depends on "index".
-
-    This means every time the user:
-    - clicks next
-    - clicks previous
-    - clicks a dot
-
-    the current timer is destroyed and a NEW
-    7 second timer begins.
-
-    So it can no longer jump twice by accident.
-  */
-  useEffect(() => {
-    if (projects.length <= 1) {
-      return undefined;
-    }
-
-    const timer =
-      window.setTimeout(() => {
-        setIndex(
-          (currentIndex) =>
-            (currentIndex + 1) %
-            projects.length
-        );
-      }, 7000);
-
-    return () =>
-      window.clearTimeout(timer);
-  }, [
-    index,
-    projects.length,
-  ]);
-
-  const previous = () => {
-    setIndex(
-      (currentIndex) =>
-        currentIndex === 0
-          ? projects.length - 1
-          : currentIndex - 1
-    );
-  };
-
-  const next = () => {
-    setIndex(
-      (currentIndex) =>
-        (currentIndex + 1) %
-        projects.length
-    );
-  };
-
-  return (
-    <div className="md:hidden">
-      {/* =========================================
-          CAROUSEL WINDOW
-      ========================================= */}
-
-      <div className="overflow-hidden">
-        {/* =======================================
-            TRACK
-
-            All projects remain mounted.
-            We move the whole track instead of
-            replacing one card with another.
-        ======================================= */}
-
-        <div
-          className={[
-            "flex",
-            "items-stretch",
-            "transition-transform",
-            "duration-700",
-            "ease-[cubic-bezier(0.22,1,0.36,1)]",
-            "will-change-transform",
-          ].join(" ")}
-          style={{
-            transform: `translate3d(-${
-              index * 100
-            }%, 0, 0)`,
-          }}
-        >
-          {projects.map(
-            (project) => (
-              <div
-                key={project.id}
-                className={[
-                  "w-full",
-                  "min-w-full",
-                  "shrink-0",
-                  "px-[1px]",
-                ].join(" ")}
-              >
-                <FeaturedProject
-                  project={project}
-                  onOpen={onOpen}
-                  mobile
-                />
-              </div>
-            )
-          )}
-        </div>
-      </div>
-
-      {/* =========================================
-          CONTROLS
-      ========================================= */}
-
-      <div className="mt-4 flex items-center justify-center gap-4">
-        {/* PREVIOUS */}
-
-        <button
-          type="button"
-          onClick={previous}
-          className={[
-            "btn",
-            "btn-circle",
-            "btn-sm",
-            "border-base-300",
-            "bg-base-100/90",
-            "text-base-content",
-            "shadow-md",
-            "backdrop-blur-md",
-            "transition-all",
-            "duration-200",
-            "hover:scale-110",
-            "hover:bg-base-200",
-            "active:scale-95",
-          ].join(" ")}
-          aria-label={spanish ? "Proyecto destacado anterior" : "Previous featured project"}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-4 w-4"
-          >
-            <path d="m15 18-6-6 6-6" />
-          </svg>
-        </button>
-
-        {/* DOTS */}
-
-        <div className="flex items-center gap-2">
-          {projects.map(
-            (
-              project,
-              projectIndex
-            ) => {
-              const accent =
-                getAccent(
-                  project.accent
-                );
-
-              const active =
-                projectIndex ===
-                index;
-
-              return (
-                <button
-                  key={project.id}
-                  type="button"
-                  onClick={() =>
-                    setIndex(
-                      projectIndex
-                    )
-                  }
-                  aria-label={`${spanish ? "Mostrar" : "Show"} ${project.title}`}
-                  className={[
-                    "relative h-2",
-                    "rounded-full",
-                    "transition-all",
-                    "duration-500",
-                    "ease-out",
-
-                    active
-                      ? "w-8"
-                      : "w-2 opacity-35",
-
-                    "hover:opacity-100",
-                  ].join(" ")}
-                  style={{
-                    backgroundColor:
-                      accent.hex,
-                  }}
-                />
-              );
-            }
-          )}
-        </div>
-
-        {/* NEXT */}
-
-        <button
-          type="button"
-          onClick={next}
-          className={[
-            "btn",
-            "btn-circle",
-            "btn-sm",
-            "border-base-300",
-            "bg-base-100/90",
-            "text-base-content",
-            "shadow-md",
-            "backdrop-blur-md",
-            "transition-all",
-            "duration-200",
-            "hover:scale-110",
-            "hover:bg-base-200",
-            "active:scale-95",
-          ].join(" ")}
-          aria-label={spanish ? "Proyecto destacado siguiente" : "Next featured project"}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-4 w-4"
-          >
-            <path d="m9 18 6-6-6-6" />
-          </svg>
-        </button>
-      </div>
-
-      {/* =========================================
-          PROJECT POSITION
-      ========================================= */}
-
-      <div className="mt-2 flex items-center justify-center gap-2">
-        <span className="text-[9px] font-black uppercase tracking-[0.18em] opacity-35">
-          {spanish ? "Destacado" : "Featured"}
-        </span>
-
-        <span className="text-[10px] font-bold opacity-50">
-          {String(
-            index + 1
-          ).padStart(2, "0")}
-          {" / "}
-          {String(
-            projects.length
-          ).padStart(2, "0")}
-        </span>
-      </div>
+function MobileFeaturedCarousel({ projects, onOpen }) {
+  const { language } = useLanguage(); const spanish = language === "es";
+  const [index, setIndex] = useState(0);
+  if (!projects.length) return null;
+  const current = index % projects.length;
+  const move = delta => setIndex(i => (i + delta + projects.length) % projects.length);
+  return <div className="md:hidden" role="group" aria-label={spanish ? "Proyectos destacados" : "Featured projects"}>
+    <FeaturedProject key={projects[current].id} project={projects[current]} onOpen={onOpen} mobile />
+    <div className="mt-4 flex items-center justify-center gap-3">
+      <button type="button" className="btn btn-circle btn-outline" onClick={()=>move(-1)} aria-label={spanish ? "Proyecto anterior" : "Previous project"}>‹</button>
+      {projects.map((project,i)=><button key={project.id} type="button" className={`btn btn-sm ${i===current ? "bg-[#0171DC] text-white" : "btn-outline"}`} aria-pressed={i===current} onClick={()=>setIndex(i)}>{i+1}<span className="sr-only"> {project.title}</span></button>)}
+      <button type="button" className="btn btn-circle btn-outline" onClick={()=>move(1)} aria-label={spanish ? "Proyecto siguiente" : "Next project"}>›</button>
     </div>
-  );
+  </div>;
 }
-
-/* =========================================================
-   MORE PROJECT CARDS
-========================================================= */
-
-/* =========================================================
-   MORE PROJECT CARDS
-========================================================= */
 
 function MoreProjects({
   projects,
@@ -1826,7 +728,7 @@ function MoreProjects({
   const spanish = language === "es";
 
   return (
-    <div className="mt-14 md:mt-20">
+    <div id="project-archive" className="scroll-mt-24 mt-14 md:mt-20">
       <div className="text-center mb-8">
         <p className="text-xs uppercase tracking-[0.35em] text-[#0171DC] font-bold mb-3">
           {spanish ? "Archivo de Proyectos" : "Project Archive"}
@@ -1872,7 +774,7 @@ function MoreProjects({
               </div>
 
               {/* visual OG */}
-              <div className="relative aspect-[4/3] overflow-hidden grid place-items-center shrink-0 bg-base-200/50">
+              <div className="relative w-full aspect-[4/3] overflow-hidden grid place-items-center shrink-0 bg-base-200/50 isolate">
                 {/* base rellena completa */}
                 <div className="absolute inset-0 bg-base-200/50" />
 
@@ -1890,11 +792,11 @@ function MoreProjects({
                   }}
                 />
 
-                <img
+                <img loading="lazy" decoding="async"
                   src={project.logo || project.img}
                   alt={project.title}
                   className={[
-                    "relative z-10 h-full w-full object-contain",
+                    "absolute inset-0 z-10 h-full w-full object-contain",
                     "transition-transform duration-500 group-hover:scale-105",
                     project.id === "appmedik"
                       ? "p-3 scale-[1.15]"
@@ -1906,9 +808,8 @@ function MoreProjects({
 
                 <span
                   className={[
-                    "absolute bottom-3 left-3 rounded-full border bg-black/40 backdrop-blur px-2.5 py-1 text-[10px] font-bold",
+                    "absolute z-20 bottom-3 left-3 rounded-full border bg-black/85 text-white px-2.5 py-1 text-[11px] font-bold",
                     a.border,
-                    a.text,
                   ].join(" ")}
                 >
                   {project.year}
@@ -2035,10 +936,8 @@ function DesktopProjectCarousel({
   return (
     <div className="h-full overflow-hidden rounded-2xl border border-base-300 bg-base-200/35">
       <AutoCarousel
-        images={
-          project.shots
-        }
-        title={`${project.title} screenshots`}
+        images={project.shots?.length ? project.shots : [project.img]}
+        title={`${project.title} ${project.illustratedCover ? "project cover" : "screenshots"}`}
         accent={
           project.accent
         }
@@ -2057,6 +956,12 @@ function DesktopProjectCarousel({
    DESKTOP PROJECT CONTENT
 ========================================================= */
 
+function BoingVideo({ project }) {
+  const { language } = useLanguage();
+  if (project.id !== "boing" || !import.meta.env.VITE_BOING_VIDEO_AVAILABLE) return null;
+  return <div className="mt-3 shrink-0"><details className="rounded-xl border border-base-300 p-2"><summary className="cursor-pointer font-bold text-sm">{language === "es" ? "Ver gameplay de la beta" : "Watch beta gameplay"}</summary><VisibleAutoplayVideo className="mt-2 w-full max-h-[34vh] bg-black rounded-lg" poster={project.img} src="/img/work/boing-gameplay.mp4" /></details></div>;
+}
+
 function DesktopProjectContent({
   project,
 }) {
@@ -2067,7 +972,7 @@ function DesktopProjectContent({
     getAccent(project.accent);
 
   return (
-    <div className="hidden lg:flex h-full min-h-0 flex-col p-6 xl:p-7 overflow-hidden">
+    <div className="hidden lg:flex h-full min-h-0 flex-col p-6 xl:p-7 overflow-y-auto overscroll-contain">
       <div className="shrink-0 pr-8">
         <p
           className={[
@@ -2124,9 +1029,10 @@ function DesktopProjectContent({
         )}
       </div>
 
-      {project.shots
-        ?.length > 0 && (
-        <div className="mt-4 min-h-0 flex-1">
+      {project.illustratedCover && <p className="mt-3 text-xs opacity-70">{spanish ? "Portada ilustrada del proyecto. Capturas reales pendientes." : "Illustrated project cover. Actual screenshots pending."}</p>}
+      <BoingVideo project={project} />
+      {!project.archive && (project.shots?.length > 0 || project.img) && (
+        <div className="mt-4 min-h-[220px] flex-1">
           <DesktopProjectCarousel
             project={
               project
@@ -2328,7 +1234,7 @@ function MobileProjectContent({
         {spanish ? "Resumen del proyecto" : "Project overview"}
       </p>
 
-      <p className="mt-2 text-[11px] sm:text-xs opacity-75 leading-relaxed line-clamp-5">
+      <p className="mt-2 text-[11px] sm:text-xs opacity-75 leading-relaxed">
         {project.story}
       </p>
 
@@ -2370,6 +1276,8 @@ function MobileProjectContent({
         </div>
       )}
 
+      {project.illustratedCover && <p className="mt-3 text-xs opacity-70">{spanish ? "Portada ilustrada del proyecto. Capturas reales pendientes." : "Illustrated project cover. Actual screenshots pending."}</p>}
+      <BoingVideo project={project} />
       {(project.repo ||
         project.live) && (
         <div className="mt-3 flex gap-2">
@@ -2402,6 +1310,36 @@ function MobileProjectContent({
    VOLTS VIDEO CAROUSEL
 ========================================================= */
 
+function VisibleAutoplayVideo({ src, className, onEnded, poster }) {
+  const ref = useRef(null);
+  const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
+  useEffect(() => {
+    const video = ref.current;
+    if (!video) return;
+    let visible = !window.IntersectionObserver;
+    let manuallyPaused = false;
+    let requestedPause = false;
+    const sync = () => {
+      if (!visible || document.hidden || reduced) {
+        if (!video.paused) { requestedPause = true; video.pause(); }
+      } else if (!manuallyPaused && video.paused && !video.ended) {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    };
+    const pause = () => { if (requestedPause) requestedPause = false; else if (!video.ended) manuallyPaused = true; };
+    const play = () => { manuallyPaused = false; };
+    const observer = window.IntersectionObserver ? new IntersectionObserver(([entry]) => { visible = entry.isIntersecting && entry.intersectionRatio >= 0.25; sync(); }, { threshold: [0, 0.25] }) : null;
+    observer?.observe(video);
+    video.addEventListener("pause", pause);
+    video.addEventListener("play", play);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+    return () => { observer?.disconnect(); document.removeEventListener("visibilitychange", sync); video.removeEventListener("pause", pause); video.removeEventListener("play", play); video.pause(); };
+  }, [src, reduced]);
+  return <video ref={ref} src={src} poster={poster} controls muted playsInline preload="metadata" className={className} onEnded={onEnded}/>;
+}
+
 function VoltsVideoCarousel({
   videos,
 }) {
@@ -2430,15 +1368,7 @@ function VoltsVideoCarousel({
 
   return (
     <div className="relative h-full overflow-hidden rounded-2xl border border-green-500/30 bg-black">
-      <video
-        key={current.src}
-        src={current.src}
-        autoPlay
-        muted
-        playsInline
-        onEnded={next}
-        className="h-full w-full object-contain"
-      />
+      <VisibleAutoplayVideo key={current.src} src={current.src} onEnded={next} className="h-full w-full object-contain" />
 
       <span className="absolute left-3 top-3 badge badge-neutral badge-sm">
         {current.title}
@@ -2467,6 +1397,8 @@ function VoltsVideoCarousel({
             <button
               key={video.src}
               type="button"
+              aria-label={video.title}
+              aria-pressed={dotIndex === index}
               onClick={() =>
                 setIndex(
                   dotIndex
@@ -2562,13 +1494,10 @@ function VoltsMobile({
     );
   };
 
-  const next = () => {
-    setIndex(
-      (currentIndex) =>
-        (currentIndex + 1) %
-        media.length
-    );
-  };
+  const mediaCount = media.length;
+  const next = useCallback(() => {
+    setIndex((currentIndex) => (currentIndex + 1) % mediaCount);
+  }, [mediaCount]);
 
   useEffect(() => {
     if (
@@ -2587,7 +1516,7 @@ function VoltsMobile({
       window.clearTimeout(
         timer
       );
-  }, [index]);
+  }, [index, current.type, next]);
 
   return (
     <div className="lg:hidden">
@@ -2647,21 +1576,9 @@ function VoltsMobile({
         <div className="relative h-[275px] overflow-hidden rounded-[1.5rem] border border-base-300 bg-base-100">
           {current.type ===
           "video" ? (
-            <video
-              key={
-                current.src
-              }
-              src={
-                current.src
-              }
-              autoPlay
-              muted
-              playsInline
-              onEnded={next}
-              className="h-full w-full object-contain bg-black"
-            />
+            <VisibleAutoplayVideo key={current.src} src={current.src} onEnded={next} className="h-full w-full object-contain bg-black" />
           ) : (
-            <img
+            <img loading="lazy" decoding="async"
               key={
                 current.src
               }
@@ -2704,6 +1621,8 @@ function VoltsMobile({
                 <button
                   key={`${item.src}-${mediaIndex}`}
                   type="button"
+                  aria-label={item.title}
+                  aria-pressed={mediaIndex === index}
                   onClick={() =>
                     setIndex(
                       mediaIndex
@@ -2777,7 +1696,7 @@ function VoltsDesktop({
           {project.year}
         </span>
 
-        <img
+        <img loading="lazy" decoding="async"
           src={
             project.modalHero
           }
@@ -2786,7 +1705,7 @@ function VoltsDesktop({
         />
       </div>
 
-      <div className="h-full min-h-0 flex flex-col p-6 xl:p-7">
+      <div className="h-full min-h-0 flex flex-col p-6 xl:p-7 overflow-y-auto">
         <div className="shrink-0">
           <p
             className={[
@@ -2839,7 +1758,7 @@ function VoltsDesktop({
           </div>
         </div>
 
-        <div className="mt-4 min-h-0 flex-1">
+        <div className="mt-4 min-h-[240px] flex-1">
           <VoltsVideoCarousel
             videos={
               project.videos
@@ -2862,44 +1781,8 @@ function ProjectModal({
   const { language } = useLanguage();
   const spanish = language === "es";
 
-  useEffect(() => {
-    if (!project) {
-      return undefined;
-    }
-
-    const previousOverflow =
-      document.body.style
-        .overflow;
-
-    document.body.style.overflow =
-      "hidden";
-
-    const handleEscape = (
-      event
-    ) => {
-      if (
-        event.key ===
-        "Escape"
-      ) {
-        onClose();
-      }
-    };
-
-    window.addEventListener(
-      "keydown",
-      handleEscape
-    );
-
-    return () => {
-      document.body.style.overflow =
-        previousOverflow;
-
-      window.removeEventListener(
-        "keydown",
-        handleEscape
-      );
-    };
-  }, [project, onClose]);
+  const desktop = useMediaQuery("(min-width: 1024px)");
+  const dialogRef = useDialogFocus(Boolean(project), onClose);
 
   if (!project) {
     return null;
@@ -2914,6 +1797,8 @@ function ProjectModal({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
+      aria-label={project.title}
+      ref={dialogRef}
     >
       <div
         className={[
@@ -2957,19 +1842,11 @@ function ProjectModal({
           ✕
         </button>
 
+        <div className="max-h-[94dvh] overflow-y-auto overscroll-contain lg:h-full lg:max-h-none lg:overflow-hidden">
         {isVolts ? (
-          <>
-            <VoltsMobile
-              project={project}
-            />
-
-            <VoltsDesktop
-              project={project}
-            />
-          </>
+          desktop ? <VoltsDesktop project={project}/> : <VoltsMobile project={project}/>
         ) : (
-          <>
-            <div className="lg:hidden">
+          !desktop ? <div className="lg:hidden">
               <MobileVisual
                 project={project}
               />
@@ -2977,9 +1854,7 @@ function ProjectModal({
               <MobileProjectContent
                 project={project}
               />
-            </div>
-
-            <div className="hidden lg:grid h-full grid-cols-[38%_62%] overflow-hidden">
+            </div> : <div className="hidden lg:grid h-full grid-cols-[38%_62%] overflow-hidden">
               <DesktopBrandPanel
                 project={project}
               />
@@ -2988,8 +1863,8 @@ function ProjectModal({
                 project={project}
               />
             </div>
-          </>
         )}
+        </div>
       </div>
     </div>,
     document.body
@@ -3025,8 +1900,8 @@ function MusicPage() {
       <div className="rounded-[2rem] md:rounded-[2.75rem] border border-base-300 bg-base-100/75 backdrop-blur-xl overflow-hidden shadow-sm">
         <div className="grid md:grid-cols-[42%_1fr]">
           <div className="relative min-h-[280px] bg-base-200 overflow-hidden">
-            <img
-              src="/img/music/febdiss-cover.png"
+            <img loading="lazy" decoding="async"
+              src="/img/music/febdiss-cover.webp"
               alt="febdiss cover"
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -3076,7 +1951,8 @@ function MusicPage() {
    MAIN
 ========================================================= */
 
-export default function WorkSection() {
+export default function WorkSection({ requestedProject, onRequestHandled } = {}) {
+  const desktop = useMediaQuery("(min-width: 768px)");
   const { language } = useLanguage();
   const spanish = language === "es";
 
@@ -3100,6 +1976,15 @@ export default function WorkSection() {
     setSelectedProject,
   ] = useState(null);
 
+  useEffect(() => {
+    if (!requestedProject) return;
+    const target = localizedProjects.find(p => p.id === requestedProject);
+    if (requestedProject === "__archive__") setActiveTab("dev");
+    else if (target) { setActiveTab("dev"); setSelectedProject(target); }
+    onRequestHandled?.();
+  }, [requestedProject, localizedProjects, onRequestHandled]);
+
+  const closeProject = useCallback(() => setSelectedProject(null), []);
   const [searchParams] =
     useSearchParams();
 
@@ -3210,24 +2095,24 @@ export default function WorkSection() {
           <>
             {/* ===============================================
                 MOBILE:
-                THREE MAIN PROJECTS = ONE CAROUSEL
+                FEATURED PROJECTS = ONE CAROUSEL
             =============================================== */}
 
-            <MobileFeaturedCarousel
+            {!desktop && <MobileFeaturedCarousel
               projects={
                 featuredProjects
               }
               onOpen={
                 setSelectedProject
               }
-            />
+            />}
 
             {/* ===============================================
                 TABLET + DESKTOP:
-                NORMAL THREE FEATURED CARDS
+                FEATURED CARDS
             =============================================== */}
 
-            <div className="hidden md:block space-y-6 md:space-y-8">
+            {desktop && <div className="hidden md:block space-y-6 md:space-y-8">
               {featuredProjects.map(
                 (
                   project,
@@ -3251,7 +2136,7 @@ export default function WorkSection() {
                   />
                 )
               )}
-            </div>
+            </div>}
 
             <MoreProjects
               projects={localizedMoreProjects}
@@ -3269,11 +2154,7 @@ export default function WorkSection() {
         project={
           selectedProject
         }
-        onClose={() =>
-          setSelectedProject(
-            null
-          )
-        }
+        onClose={closeProject}
       />
     </Section>
   );

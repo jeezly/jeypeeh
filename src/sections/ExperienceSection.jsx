@@ -69,7 +69,7 @@ export default function ExperienceSection() {
         : "Started my software development journey",
       color: "blue",
       image:
-        "/img/experience/experience-learning.png",
+        "/img/experience/experience-learning.webp",
       description: spanish
         ? "Esta fue la etapa en la que comencé a aprender programación, bases de datos, desarrollo Android, APIs y fundamentos de interfaces. La mayoría de mis primeros proyectos estuvieron enfocados en experimentar y entender cómo se conectan los distintos componentes de un sistema."
         : "This was the stage where I started learning programming, databases, Android development, APIs, and UI fundamentals. Most of my early projects were focused on experimentation and understanding how systems connect together.",
@@ -92,7 +92,7 @@ export default function ExperienceSection() {
         : "From school projects to real applications",
       color: "green",
       image:
-        "/img/experience/experience-systems.png",
+        "/img/experience/experience-systems.webp",
       description: spanish
         ? "Comencé a desarrollar sistemas más completos combinando frontend, backend, bases de datos y flujos de despliegue. Esta etapa me ayudó a comprender mejor la arquitectura de software aplicada y la colaboración en proyectos."
         : "I started building more complete systems combining frontend, backend, databases, and deployment workflows. This stage helped me understand real-world software architecture and collaboration.",
@@ -139,7 +139,7 @@ export default function ExperienceSection() {
         : "Mixing software engineering with creativity",
       color: "red",
       image:
-        "/img/experience/experience-creative.png",
+        "/img/experience/experience-creative.webp",
       description: spanish
         ? "Actualmente estoy enfocado en construir proyectos que combinan ingeniería, diseño, movimiento, música e interfaces inmersivas. Mi objetivo es crear productos que se sientan tanto técnicos como expresivos."
         : "Currently focused on building projects that combine engineering, design, motion, music, and immersive interfaces. My goal is creating products that feel both technical and emotional.",
@@ -234,11 +234,10 @@ export default function ExperienceSection() {
                     ].join(" ")}
                   >
                     <div className="relative h-36 md:h-44 overflow-hidden">
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={item.image}
                         alt={item.title}
                         className="w-full h-full object-cover"
-                        loading="lazy"
                       />
 
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />

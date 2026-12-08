@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useDialogFocus } from "../app/UI/accessibility.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
 const baseIcon = "h-7 w-7 md:h-8 md:w-8";
@@ -82,36 +83,7 @@ function Section({ title, children }) {
    BODY SCROLL LOCK
 ========================================================= */
 
-function lockBodyScroll() {
-  const scrollY = window.scrollY;
 
-  const previous = {
-    position: document.body.style.position,
-    top: document.body.style.top,
-    left: document.body.style.left,
-    right: document.body.style.right,
-    width: document.body.style.width,
-    overflow: document.body.style.overflow,
-  };
-
-  document.body.style.position = "fixed";
-  document.body.style.top = `-${scrollY}px`;
-  document.body.style.left = "0";
-  document.body.style.right = "0";
-  document.body.style.width = "100%";
-  document.body.style.overflow = "hidden";
-
-  return () => {
-    document.body.style.position = previous.position;
-    document.body.style.top = previous.top;
-    document.body.style.left = previous.left;
-    document.body.style.right = previous.right;
-    document.body.style.width = previous.width;
-    document.body.style.overflow = previous.overflow;
-
-    window.scrollTo(0, scrollY);
-  };
-}
 
 /* =========================================================
    PROJECT CARD
@@ -252,7 +224,7 @@ function ProgressProjectCard({
                 a.badgeBg,
               ].join(" ")}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={logo}
                 alt={title}
                 className="h-full w-full object-contain"
@@ -333,31 +305,7 @@ function AboutModal({
 }) {
   const closeButtonRef = useRef(null);
   const spanish = language === "es";
-
-  useEffect(() => {
-    if (!item) {
-      return undefined;
-    }
-
-    const unlock = lockBodyScroll();
-
-    requestAnimationFrame(() => {
-      closeButtonRef.current?.focus();
-    });
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      unlock();
-    };
-  }, [item, onClose]);
+  const dialogRef = useDialogFocus(Boolean(item), onClose);
 
   if (!item) {
     return null;
@@ -372,6 +320,7 @@ function AboutModal({
         flex items-center justify-center
         p-2 sm:p-4 md:p-6
       "
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-labelledby={`about-modal-${item.id}`}
@@ -379,6 +328,7 @@ function AboutModal({
       <button
         type="button"
         aria-label={spanish ? "Cerrar modal" : "Close modal"}
+        tabIndex={-1}
         onClick={onClose}
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
       />
@@ -670,7 +620,7 @@ export default function AboutSection({ onSelectSection }) {
         ? "Hobbies & Estilo de Vida"
         : "Hobbies & Lifestyle",
 
-      image: "/img/jeypeehHobbies.png",
+      image: "/img/jeypeehHobbies.webp",
 
       ring: "ring-[#0171DC]",
 
@@ -762,7 +712,7 @@ export default function AboutSection({ onSelectSection }) {
 
       title: spanish ? "Mis Proyectos" : "My Projects",
 
-      image: "/img/jeypeehProjects.png",
+      image: "/img/jeypeehProjects.webp",
 
       ring: "ring-yellow-400",
 
@@ -864,7 +814,7 @@ export default function AboutSection({ onSelectSection }) {
               }
               progress={100}
               accent="green"
-              logo="/img/volts/volts-logo.png"
+              logo="/img/volts/volts-logo.webp"
               buttonLabel={
                 spanish ? "Ver en Proyectos" : "View in Work"
               }
@@ -892,7 +842,7 @@ export default function AboutSection({ onSelectSection }) {
 
       title: spanish ? "Comunidades" : "Communities",
 
-      image: "/img/jeypeehCommunities.png",
+      image: "/img/jeypeehCommunities.webp",
 
       ring: "ring-green-500",
 
@@ -952,7 +902,7 @@ export default function AboutSection({ onSelectSection }) {
                     bg-base-200
                   "
                 >
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="/img/calzadacode.jpg"
                     alt="Calzada Code"
                     className="h-full w-full object-cover"
@@ -1062,8 +1012,8 @@ export default function AboutSection({ onSelectSection }) {
                   rotate-[-2deg]
                 "
               >
-                <img
-                  src="/img/work/portfolio-hero.png"
+                <img loading="lazy" decoding="async"
+                  src="/img/work/portfolio-hero.webp"
                   alt="Juan Pablo García"
                   className="
                     h-[165px] w-full
@@ -1116,8 +1066,8 @@ export default function AboutSection({ onSelectSection }) {
                     hover:rotate-0
                   "
                 >
-                  <img
-                    src="/img/work/portfolio-hero.png"
+                  <img loading="lazy" decoding="async"
+                    src="/img/work/portfolio-hero.webp"
                     alt="Juan Pablo García"
                     className="
                       w-full
@@ -1366,7 +1316,7 @@ export default function AboutSection({ onSelectSection }) {
                       item.ring,
                     ].join(" ")}
                   >
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={item.image}
                       alt={item.title}
                       className="h-full w-full object-cover"

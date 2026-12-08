@@ -82,8 +82,8 @@ body {
 .modal-box {
   margin: 0 !important;
   border-radius: 1.5rem !important;
-  max-height: min(90vh, 680px);
-  overflow: hidden;
+  max-height: min(90dvh, 680px);
+  overflow-y: auto;
 }
 
 .modal-box > .max-h-\[60vh\] {
@@ -228,4 +228,33 @@ html[data-theme="light"] .theme-logo-light {
 
 html[data-theme="light"] .theme-logo-skull {
   display: none;
+}
+/* Keyboard access and motion preferences */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid #0171DC !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Two equal groups keep the soft-skills loop seamless. */
+.softskills-window { width:100%; overflow:hidden; position:relative; }
+.softskills-track { display:flex; width:max-content; animation:softskills-scroll 34s linear infinite; }
+.softskills-group { display:flex; flex-shrink:0; gap:.75rem; padding-right:.75rem; }
+.softskills-chip { --skill-color:var(--skill-light); display:inline-flex; align-items:center; padding:.5rem 1rem; border-radius:999px; font-size:.875rem; font-weight:700; white-space:nowrap; color:var(--skill-color); border:1px solid color-mix(in srgb,var(--skill-color) 38%,transparent); background:color-mix(in srgb,var(--skill-color) 9%,transparent); }
+html[data-theme="skull"] .softskills-chip { --skill-color:var(--skill-dark); }
+.softskills-window:hover .softskills-track { animation-play-state:paused; }
+.softskills-window:focus-within .softskills-track { animation:none; width:100%; }
+.softskills-window:focus-within .softskills-group { flex-wrap:wrap; justify-content:center; padding-right:0; }
+.softskills-window:focus-within .softskills-copy { display:none; }
+@media (prefers-reduced-motion:reduce) {
+  .softskills-track { animation:none!important; width:100%; }
+  .softskills-group { flex-wrap:wrap; justify-content:center; padding-right:0; }
+  .softskills-copy { display:none; }
 }

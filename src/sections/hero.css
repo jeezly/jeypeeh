@@ -1,0 +1,51 @@
+/* Skyline: place the introduction in the sky and let the real landscape breathe. */
+.jp-hero{background:#071d36;color:#fff;font-family:inherit;isolation:isolate;overflow:hidden}
+.jp-hero-stage{position:relative;isolation:isolate;min-height:490px;height:calc(100vh - 64px);height:calc(100svh - 64px);background:#063a79;overflow:hidden}
+.jp-hero-photo,.jp-hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.jp-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;display:block}
+.jp-hero-shade{background:linear-gradient(180deg,rgba(3,27,76,.37) 0%,transparent 45%),linear-gradient(0deg,rgba(3,14,27,.35),transparent 18%)}
+.jp-hero-inner{position:relative;width:100%;margin:auto;text-align:center;padding:clamp(28px,3vw,46px) 20px 0}
+.jp-hero-copy{max-width:900px;margin-inline:auto}
+.jp-hero-status{display:flex;justify-content:center;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#fff;margin:0 0 10px;text-shadow:0 1px 6px #071d36}
+.jp-hero-status span{width:7px;height:7px;background:#5be6b3;transform:rotate(45deg);display:inline-block;flex:none}
+.jp-hero h1{font-size:clamp(47px,6vw,91px);font-weight:900;line-height:1.02;letter-spacing:-.062em;margin:0 0 12px;color:#fff;text-shadow:0 2px 12px #08295635}
+.jp-hero h1>span{color:#b6e0ff}
+.jp-hero-kicker{font-size:clamp(14px,1.55vw,22px);font-weight:750;line-height:1.4;color:#fff;margin:0;text-shadow:0 1px 6px #08295680}
+.jp-hero-quote{font-size:14px;font-style:italic;color:#f1f5fc;margin:10px 0 0;text-shadow:0 1px 5px #08295690}
+.jp-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 25px;margin-top:19px}
+.jp-hero-actions a,.jp-hero-actions button{font-size:14px;font-weight:750;min-height:44px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;transition:color .2s,background .2s}
+.jp-hero-primary{background:#fff;color:#123c66;padding:0 20px;border:0;border-radius:4px;box-shadow:0 4px 14px #06234e20}
+.jp-hero-primary:hover{background:#deefff;color:#0b2c4e}
+.jp-hero-primary span{font-size:18px;line-height:1}
+.jp-hero-resume{color:white;border-bottom:1px solid #eaf3ff;min-height:38px!important}
+.jp-hero-resume:hover,.jp-hero-socials a:hover{color:#b6e0ff}
+.jp-hero-resume svg{height:17px;width:17px}
+.jp-hero-socials{position:absolute;bottom:5px;left:5%;display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center;color:white;text-shadow:0 1px 6px #000}
+.jp-hero-socials a{height:44px;width:30px;display:inline-flex;align-items:center;justify-content:center;color:#fff;transition:color .2s}
+.jp-hero-socials svg{width:18px;height:18px;filter:drop-shadow(0 1px 3px #0007)}
+.jp-hero button:focus-visible,.jp-hero a:focus-visible{outline:2px solid #d1eeff;outline-offset:3px}
+@media(max-width:767px){
+ .jp-hero-stage{min-height:460px;height:calc(100vh - 56px);height:calc(100svh - 56px)}
+ .jp-hero-photo img{object-position:56% center}
+ .jp-hero-shade{background:linear-gradient(180deg,rgba(3,27,76,.69),rgba(3,27,76,.20) 39%,transparent 58%),linear-gradient(0deg,rgba(3,14,27,.47),transparent 20%)}
+ .jp-hero-inner{padding:23px 13px 0}
+ .jp-hero h1{font-size:clamp(32px,9.3vw,62px);letter-spacing:-.05em;margin-bottom:9px}
+ .jp-hero-status{font-size:11px;margin-bottom:8px}.jp-hero-kicker{font-size:clamp(12px,3.65vw,17px)}
+ .jp-hero-quote{font-size:12px;margin-top:8px}
+ .jp-hero-actions{margin-top:12px;gap:12px 18px}.jp-hero-actions a,.jp-hero-actions button{font-size:12px}
+ .jp-hero-primary{padding-inline:14px}.jp-hero-socials{left:4%;bottom:3px;gap:3px 6px}
+}
+/* Short landscape viewports keep the figure in frame and tighten the sky copy. */
+@media (min-aspect-ratio: 2/1) and (min-width:768px){
+ .jp-hero-photo img{object-position:50% 42%}
+ .jp-hero-inner{padding-top:20px}
+ .jp-hero h1{font-size:clamp(42px,5vw,74px);margin-bottom:7px}
+ .jp-hero-quote{margin-top:6px}.jp-hero-actions{margin-top:12px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .jp-hero-stage{min-height:410px}
+ .jp-hero-inner{padding-top:14px}
+ .jp-hero h1{font-size:42px;margin-bottom:5px}
+ .jp-hero-status{margin-bottom:6px}.jp-hero-actions{margin-top:9px}
+}
+@media(prefers-reduced-motion:reduce){.jp-hero *{transition:none!important}}

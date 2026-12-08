@@ -1,217 +1,36 @@
-import { useEffect, useState } from "react";
-import { useLanguage } from "../context/LanguageContext.jsx";
+import { useLanguage } from '../context/LanguageContext.jsx';
 
-function DownloadIcon() {
-  return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      className="h-5 w-5"
-      viewBox="0 0 24 24"
-      fill="none"
-    >
-      <path
-        d="M12 3v12m0 0l-4-4m4 4l4-4M6 21h12"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
+const icons = {
+  github: 'M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49v-1.91c-2.78.62-3.37-1.22-3.37-1.22-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.93.86.09-.67.35-1.12.64-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0112 6.96c.85 0 1.7.11 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.71 1.03 1.63 1.03 2.75 0 3.95-2.34 4.81-4.57 5.07.36.32.68.94.68 1.9v2.32c0 .27.18.59.69.49A10.05 10.05 0 0022 12.26C22 6.58 17.52 2 12 2z',
+  linkedin: 'M6.5 6.5a2 2 0 110-4 2 2 0 010 4zM5 21h3V9H5v12zm5 0h3v-6.2c0-1.6.3-3.1 2.3-3.1 1.9 0 1.9 1.8 1.9 3.2V21h3v-6.7c0-3.3-.7-5.9-4.6-5.9-1.5 0-2.9 1.1-3.5 2.2V9H10z',
+  mail: 'M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z',
+};
 
-export default function Hero() {
-  const [isVisible, setIsVisible] = useState(false);
+import './hero.css';
 
+export default function Hero({ onWork }) {
   const { language } = useLanguage();
-
-  const spanish = language === "es";
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setIsVisible(true);
-    }, 300);
-
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, []);
-
-  /*
-    UN SOLO BOTÓN.
-
-    El archivo cambia automáticamente
-    dependiendo del idioma actual.
-  */
-
-  const cvFile = spanish
-    ? "/CV_GarciaHernandezJuanPablo.pdf"
-    : "/Resume_GarciaHernandezJuanPablo.pdf";
-
-  const cvDownloadName = spanish
-    ? "CV_GarciaHernandezJuanPablo.pdf"
-    : "Resume_GarciaHernandezJuanPablo.pdf";
-
-  return (
-    <section className="relative w-full min-h-[75vh] md:min-h-screen overflow-hidden">
-      {/* =====================================================
-          BACKGROUND
-      ===================================================== */}
-
-      <img
-        src="/img/hero.jpg"
-        alt="JeyPeeh"
-        className="
-          absolute
-          inset-0
-          block
-          h-full
-          w-full
-          object-cover
-          select-none
-          pointer-events-none
-        "
-      />
-
-      <div className="absolute inset-0 bg-black/55" />
-
-      {/* =====================================================
-          CONTENT
-      ===================================================== */}
-
-      <div
-        className="
-          relative
-          z-10
-          min-h-[75vh]
-          md:min-h-screen
-          flex
-          items-start
-          justify-center
-          px-4
-        "
-      >
-        <div className="w-full max-w-3xl text-center pt-10 md:pt-[18vh]">
-          {/* =================================================
-              INTRO
-          ================================================= */}
-
-          <div
-            className={[
-              "transition-all",
-              "duration-1000",
-              "ease-out",
-
-              isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-8",
-            ].join(" ")}
-          >
-            <h1
-              className="
-                text-white
-                text-4xl
-                md:text-6xl
-                font-extrabold
-                mb-3
-                md:mb-4
-                drop-shadow
-              "
-            >
-              {spanish
-                ? "¡Hola! Soy JeyPeeh"
-                : "Hi! I'm JeyPeeh"}
-            </h1>
-
-            <p
-              className="
-                text-white/95
-                text-base
-                md:text-xl
-                italic
-                mb-5
-                md:mb-7
-              "
-            >
-              "Told my mom: I'm gon' shine."
-            </p>
-          </div>
-
-          {/* =================================================
-              CLASSIC CV CARD
-          ================================================= */}
-
-          <div
-            className={[
-              "transition-all",
-              "duration-1000",
-              "delay-300",
-              "ease-out",
-
-              isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-8",
-            ].join(" ")}
-          >
-            <div className="inline-block w-full max-w-[340px]">
-              <div
-                className="
-                  card
-                  bg-base-100/60
-                  backdrop-blur-md
-                  border
-                  border-base-300/60
-                  shadow-2xl
-                "
-              >
-                <div
-                  className="
-                    card-body
-                    p-5
-                    items-center
-                    text-center
-                  "
-                >
-                  <p className="mb-4 text-sm text-base-content/80">
-                    {spanish
-                      ? "¿Quieres conocerme mejor?"
-                      : "Want to know me better?"}
-                  </p>
-
-                  <a
-                    href={cvFile}
-                    download={cvDownloadName}
-                    className="
-                      btn
-                      btn-outline
-                      w-full
-                      gap-2
-                      text-sm
-                      md:text-base
-                      font-semibold
-                      btn-cv-blue
-                    "
-                  >
-                    <DownloadIcon />
-
-                    <span>
-                      {spanish
-                        ? "Descargar mi CV"
-                        : "Download my resume"}
-                    </span>
-                  </a>
-                </div>
-              </div>
-
-              <p className="mt-3 text-xs text-white/70">
-                {spanish
-                  ? "PDF • CV actualizado"
-                  : "PDF • Updated resume"}
-              </p>
-            </div>
-          </div>
+  const es = language === 'es';
+  const cv = es ? '/CV_GarciaHernandezJuanPablo.pdf' : '/Resume_GarciaHernandezJuanPablo.pdf';
+  return <section className="jp-hero" aria-labelledby="hero-title">
+    <div className="jp-hero-stage">
+    <div className="jp-hero-photo"><img src="/img/hero.jpg" alt="" fetchPriority="high" decoding="async"/></div>
+    <div className="jp-hero-shade" aria-hidden="true"/>
+    <div className="jp-hero-inner">
+      <div className="jp-hero-copy">
+        <p className="jp-hero-status"><span aria-hidden="true"/> {es?'Disponible para trabajar':'Open to work'}</p>
+        <h1 id="hero-title">{es?'¡Hola! Soy':"Hi, I’m"} JeyPeeh<span>.</span></h1>
+        <p className="jp-hero-kicker">Software Developer &amp; Digital Creative</p>
+        <p className="jp-hero-quote">“Told my mom: I'm gon' shine.”</p>
+        <div className="jp-hero-actions">
+          <button type="button" onClick={onWork} className="jp-hero-primary">{es?'Explorar proyectos':'Explore my work'} <span aria-hidden="true">↗</span></button>
+          <a href={cv} download className="jp-hero-resume">{es?'Mi CV':'Resume'} <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M12 4v12m-4-4 4 4 4-4M5 20h14"/></svg></a>
         </div>
       </div>
-    </section>
-  );
+    </div>
+        <div className="jp-hero-socials">
+          {[["GitHub","https://github.com/jeezly","github"],["LinkedIn","https://www.linkedin.com/in/jeezly","linkedin"],[es?"Correo":"Email","mailto:heezly123@gmail.com","mail"]].map(([label,href,icon])=><a key={icon} href={href} aria-label={label} title={label} {...(icon !== 'mail' ? {target:'_blank',rel:'noopener noreferrer'} : {})}><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d={icons[icon]}/></svg></a>)}
+        </div>
+    </div>
+  </section>;
 }

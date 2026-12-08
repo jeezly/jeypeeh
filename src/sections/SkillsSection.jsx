@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
+const softSkillColors = [["#946000", "#f5c66b"], ["#075985", "#7dd3fc"], ["#166534", "#86efac"], ["#6d28a8", "#c4b5fd"], ["#0f766e", "#5eead4"], ["#a21caf", "#f0abfc"], ["#9a3412", "#fdba74"], ["#334155", "#cbd5e1"], ["#3f6212", "#bef264"], ["#4338ca", "#a5b4fc"], ["#047857", "#6ee7b7"], ["#92400e", "#fcd34d"], ["#b91c1c", "#fca5a5"], ["#be185d", "#f9a8d4"], ["#0369a1", "#7dd3fc"], ["#0e7490", "#67e8f9"], ["#9f1239", "#fda4af"], ["#1d4ed8", "#93c5fd"], ["#7e22ce", "#d8b4fe"], ["#c2410c", "#fdba74"]];
+
 function SkillGrid({ items, compact = false }) {
   return (
     <div
@@ -16,11 +18,10 @@ function SkillGrid({ items, compact = false }) {
           key={`${it.name}-${it.img}`}
           className="group rounded-2xl border border-base-300 bg-base-200/35 p-3 md:p-4 flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-1 hover:bg-base-200"
         >
-          <img
+          <img loading="lazy" decoding="async"
             src={`/img/${it.img}`}
-            alt={it.name}
+            alt=""
             className="w-9 h-9 md:w-11 md:h-11 object-contain mb-3 transition-transform duration-300 group-hover:scale-110"
-            loading="lazy"
             onError={(e) => {
               e.currentTarget.style.display = "none";
             }}
@@ -88,6 +89,8 @@ export default function SkillsSection() {
           { name: "Ruby", img: "ruby.png" },
           { name: "C#", img: "csharp.png" },
           { name: "Kotlin", img: "kotlin.png" },
+          { name: "Dart", img: "skills/dart.svg" },
+          { name: "GDScript", img: "skills/gdscript.svg" },
         ],
       },
       {
@@ -100,6 +103,9 @@ export default function SkillsSection() {
         border: "border-cyan-400",
         items: [
           { name: "React", img: "React.png" },
+          { name: "Angular", img: "skills/angular.svg" },
+          { name: "PWA", img: "skills/pwa.svg" },
+          { name: "Responsive UI", img: "skills/responsive.svg" },
           { name: "Tailwind CSS", img: "tailwind.png" },
           { name: "DaisyUI", img: "daisyui.png" },
           { name: "Flowbite", img: "flowbite.png" },
@@ -118,6 +124,10 @@ export default function SkillsSection() {
         border: "border-green-400",
         items: [
           { name: "Node.js", img: "nodejs.png" },
+          { name: "Express", img: "skills/express.svg" },
+          { name: "ASP.NET Core", img: "dotnet.png" },
+          { name: "Zod", img: "skills/zod.svg" },
+          { name: "JWT / RBAC", img: "skills/auth.svg" },
           { name: "Flask", img: "flask.png" },
           { name: "SQLAlchemy", img: "sqlalchemy.png" },
           { name: "Jakarta EE", img: "jakartaee.png" },
@@ -134,7 +144,9 @@ export default function SkillsSection() {
         border: "border-emerald-400",
         items: [
           { name: "MySQL", img: "mysql.png" },
+          { name: "MongoDB", img: "mongodb.png" },
           { name: "MongoDB Compass", img: "mongodb.png" },
+          { name: "ETL", img: "skills/etl.svg" },
           { name: "PyMongo", img: "mongodb.png" },
           { name: "PyMySQL", img: "pymysql.png" },
           { name: "JSON", img: "json.png" },
@@ -155,14 +167,34 @@ export default function SkillsSection() {
           { name: "Android Studio", img: "androidstudio.png" },
           { name: "Kotlin", img: "kotlin.png" },
           { name: "Metro", img: "metro.png" },
+          { name: "Flutter", img: "skills/flutter.svg" },
+          { name: "Dart", img: "skills/dart.svg" },
+        ],
+      },
+      {
+        id: "game",
+        title: spanish ? "Videojuegos" : "Game Development",
+        description: spanish
+          ? "Tecnologías y fundamentos que estoy desarrollando con mi primera beta jugable, BOING: escenas 3D, señales, físicas, interfaces y exportación."
+          : "Technologies and fundamentals I am building through my first playable beta, BOING: 3D scenes, signals, physics, UI and export.",
+        accent: "text-amber-500",
+        border: "border-amber-400",
+        items: [
+          { name: "Godot", img: "skills/godot.svg" },
+          { name: "GDScript", img: "skills/gdscript.svg" },
+          { name: "3D Scenes", img: "skills/3d.svg" },
+          { name: "Jolt Physics", img: "skills/physics.svg" },
+          { name: "Game UI / HUD", img: "skills/hud.svg" },
+          { name: "Signals", img: "skills/signals.svg" },
+          { name: "Windows Export", img: "windows.png" },
         ],
       },
       {
         id: "dotnet",
         title: ".NET & Razor",
         description: spanish
-          ? "Herramientas que actualmente estoy aprendiendo para Razor Pages y flujos de trabajo con Visual Studio."
-          : "Tools I’m learning this quarter for Razor Pages and Visual Studio workflows.",
+          ? "Herramientas de .NET y entornos de desarrollo con los que he trabajado o sigo aprendiendo."
+          : "Tools and development environments I have used or continue to learn for .NET workflows.",
         accent: "text-purple-500",
         border: "border-purple-400",
         items: [
@@ -204,6 +236,7 @@ export default function SkillsSection() {
         border: "border-orange-400",
         items: [
           { name: "MongoDB Atlas", img: "mongodb.png" },
+          { name: "Firebase", img: "skills/firebase.svg" },
           { name: "Google Cloud", img: "googlecloud.png" },
           { name: "Cloudinary", img: "cloudinary.png" },
           { name: "Twilio", img: "twilio.png" },
@@ -221,6 +254,8 @@ export default function SkillsSection() {
         border: "border-red-400",
         items: [
           { name: "Arduino", img: "arduino.png" },
+          { name: "ESP32", img: "skills/esp32.svg" },
+          { name: "Bluetooth", img: "skills/bluetooth.svg" },
           { name: "IoT Basics", img: "iot.png" },
           { name: "Sensors", img: "iot.png" },
         ],
@@ -253,7 +288,7 @@ export default function SkillsSection() {
         border: "border-zinc-400",
         items: [
           { name: "Windows", img: "windows.png" },
-          { name: "Linux", img: "linux.png" },
+          { name: "Linux", img: "linux.webp" },
           { name: "Weka", img: "weka.png" },
         ],
       },
@@ -367,7 +402,7 @@ export default function SkillsSection() {
       </div>
 
       {/* Desktop */}
-      <div className="hidden md:grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)] items-stretch">
+      <div className="hidden md:grid gap-5 lg:grid-cols-[320px_minmax(0,1fr)] items-stretch">
         <aside className="rounded-[2rem] border border-base-300 bg-base-100/75 backdrop-blur-xl p-4 shadow-sm">
           <div className="grid grid-cols-2 gap-3">
             {groups.map((group) => {
@@ -378,8 +413,9 @@ export default function SkillsSection() {
                   key={group.id}
                   type="button"
                   onClick={() => setActiveGroup(group.id)}
+                  aria-pressed={isActive}
                   className={[
-                    "min-h-[78px] text-left rounded-2xl px-4 py-3 transition-all duration-300 border",
+                    "min-h-[66px] text-left rounded-2xl px-3 py-2 transition-all duration-300 border",
                     "flex flex-col justify-center",
                     isActive
                       ? `bg-base-200 border-base-300 ${group.accent} scale-[1.02]`
@@ -535,15 +571,14 @@ export default function SkillsSection() {
           </p>
         </div>
 
-        <div className="overflow-hidden w-full relative">
-          <div className="flex gap-3 w-max animate-[softskills-scroll_34s_linear_infinite] hover:[animation-play-state:paused]">
-            {[...softSkills, ...softSkills].map((skill, index) => (
-              <span
-                key={`${skill}-${index}`}
-                className="px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap border border-[#0171DC]/35 bg-[#0171DC]/10 text-[#0171DC] shadow-none"
-              >
-                {skill}
-              </span>
+        <div className="softskills-window" tabIndex={0} aria-label={spanish ? "Habilidades blandas; enfoca para detener el desplazamiento" : "Soft skills; focus to stop scrolling"}>
+          <div className="softskills-track">
+            {[0, 1].map(copy => (
+              <div key={copy} className={`softskills-group ${copy ? "softskills-copy" : ""}`} aria-hidden={copy ? true : undefined}>
+                {softSkills.map((skill, index) => (
+                  <span key={skill} className="softskills-chip" style={{"--skill-light": softSkillColors[index][0], "--skill-dark": softSkillColors[index][1]}}>{skill}</span>
+                ))}
+              </div>
             ))}
           </div>
         </div>

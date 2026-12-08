@@ -41,3 +41,19 @@ cert.pem
 *.njsproj
 *.sln
 *.sw?
+
+# Local archives, backups and Windows metadata
+*.zip
+*.rar
+*.7z
+*.bak
+Thumbs.db
+desktop.ini
+LEEME*.md
+README_2_*.md
+Jeypeeh_2_*.md
+
+# Private documents — never publish these
+/comprobanteVigenciaDerechos*.pdf
+/public/Bachillerato.pdf
+/public/cv.pdf

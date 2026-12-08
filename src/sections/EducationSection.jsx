@@ -29,7 +29,7 @@ function DegreeCard({
       <div className="card-body h-full flex flex-col p-5 md:p-6">
         <div className="flex items-start gap-4">
           <div className="relative shrink-0">
-            <img
+            <img loading="lazy" decoding="async"
               src={logo}
               alt={`${school} logo`}
               className={`w-12 h-12 md:w-14 md:h-14 object-contain rounded ${
@@ -201,14 +201,13 @@ function CertificateCard({
       >
         <div className="relative aspect-square rounded-[1.2rem] bg-base-200/70 border border-base-300 flex items-center justify-center overflow-hidden mb-4">
           {badge && (
-            <img
+            <img loading="lazy" decoding="async"
               src={badge}
               alt={title}
               className={[
                 "w-full h-full object-contain p-4 transition-transform duration-300 group-hover:scale-105",
                 isInProgress ? "filter grayscale contrast-75" : "",
               ].join(" ")}
-              loading="lazy"
             />
           )}
 
@@ -272,7 +271,7 @@ function CertificateCard({
 
               <div className="p-6 pr-12 overflow-y-auto max-h-[88dvh]">
                 <div className="flex items-center gap-4 mb-5">
-                  <img
+                  <img loading="lazy" decoding="async"
                     src={badge}
                     alt={title}
                     className="w-16 h-16 object-contain rounded-2xl bg-base-200 p-2 border border-base-300"
@@ -462,8 +461,6 @@ export default function EducationSection() {
       status: "completed",
       accent: "border-green-500/60",
       tagColor: "border-green-500 text-green-500",
-      verifyHref:
-        "https://sito.utleon.edu.mx/jsp/escolar/titulacion/portal_verificacion_titulos_electronicos.jsp?matricula=23001542&nivel=1&hash=ad91e7e06578c88ae19f9913a31bba14a27e5da8a0f077af9bd9556be08b346ff3bc68832bd571b6e7282f311c3c9a37bc7810bf2af4612e5799958a84368239",
     },
     {
       logo: "/img/colegiohidalgo.png",
@@ -484,11 +481,10 @@ export default function EducationSection() {
       status: "completed",
       accent: "border-[#7A1026]/70",
       tagColor: "border-[#7A1026] text-[#7A1026]",
-      verifyHref: "/Bachillerato.pdf",
     },
   ];
 
-  const badges = [
+  const badges = useMemo(() => [
     {
       id: "google-ux-1",
       title:
@@ -656,7 +652,7 @@ export default function EducationSection() {
       title: "NDG Linux Essentials",
       provider: "NDG / Cisco NetAcad",
       issued: spanish ? "Ago 2024" : "Aug 2024",
-      badge: "/img/linux.png",
+      badge: "/img/linux.webp",
       status: "completed",
       rarity: "uncommon",
       mobileCaption: "Linux Essentials",
@@ -677,7 +673,7 @@ export default function EducationSection() {
       pdf:
         "/Partner-_NDG_Linux_Essentials_certificate_83955-alumnos-utleon-edu-mx_e2087d0c-dc61-4795-8c46-800230c90066.pdf",
     },
-  ];
+  ], [spanish]);
 
   const badgePairs = useMemo(() => {
     const pairs = [];

@@ -3,7 +3,7 @@ import ReactDOM from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
 
 import router from "./app/router/router.jsx";
-import { LanguageProvider } from "./context/LanguageContext.jsx";
+import { LanguageProvider } from "./context/LanguageProvider.jsx";
 
 import "./index.css";
 

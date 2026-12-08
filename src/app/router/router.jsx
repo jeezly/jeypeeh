@@ -1,6 +1,7 @@
 import { createBrowserRouter } from "react-router-dom";
 import AppShell from "../layout/AppShell.jsx";
 
+import NotFound from "../../pages/NotFound.jsx";
 import Home from "../../pages/Home.jsx";
 
 const router = createBrowserRouter([
@@ -16,6 +17,7 @@ const router = createBrowserRouter([
       { path: "experience", element: <Home initialSection="experience" /> },
       { path: "work", element: <Home initialSection="work" /> },
       { path: "contact", element: <Home initialSection="contact" /> },
+      { path: "*", element: <NotFound /> },
     ],
   },
 ]);

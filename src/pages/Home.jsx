@@ -1,4 +1,5 @@
 import {
+  createElement,
   useCallback,
   useEffect,
   useMemo,
@@ -174,7 +175,7 @@ const ContactIcon = () => (
 ========================================================= */
 
 export default function Home({
-  initialSection = "services",
+  initialSection = "work",
 }) {
   const { language } =
     useLanguage();
@@ -296,7 +297,7 @@ export default function Home({
         initialSection
     )
       ? initialSection
-      : "services";
+      : "work";
 
   const [
     activeTab,
@@ -661,7 +662,7 @@ export default function Home({
         selectorRef.current?.scrollIntoView(
           {
             behavior:
-              "smooth",
+              window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
             block: "start",
           }
         );
@@ -676,7 +677,7 @@ export default function Home({
   const goToSelector = () => {
     selectorRef.current?.scrollIntoView(
       {
-        behavior: "smooth",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         block: "start",
       }
     );
@@ -788,7 +789,7 @@ export default function Home({
 
   return (
     <>
-      <Hero />
+      <Hero onWork={() => openSection("work")} />
 
       <section className="px-4 md:px-16 py-14 md:py-20">
         <div className="max-w-6xl mx-auto">
@@ -862,8 +863,9 @@ export default function Home({
                       aria-label={
                         label
                       }
+                      aria-pressed={isActive}
                     >
-                      <Icon />
+                      {createElement(Icon)}
 
                       {!isActive && (
                         <span className="text-sm font-bold">
@@ -1147,6 +1149,7 @@ export default function Home({
                           aria-label={
                             label
                           }
+                      aria-pressed={isActive}
                           className={[
                             "relative",
 
@@ -1279,7 +1282,7 @@ export default function Home({
                                 " "
                               )}
                             >
-                              <Icon />
+                              {createElement(Icon)}
                             </div>
                           </div>
 
@@ -1452,7 +1455,7 @@ export default function Home({
                   animate-section-enter
                 "
               >
-                <ActiveComponent />
+                {activeTab === "work" ? <WorkSection /> : <ActiveComponent />}
 
                 <div className="mt-12 flex justify-center">
                   <button
