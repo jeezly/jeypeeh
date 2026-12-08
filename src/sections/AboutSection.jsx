@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useDialogFocus } from "../app/UI/accessibility.js";
+import BrandMark from "../app/UI/BrandMark.jsx";
+import { ASSETS, PERSONAL_PHOTOS } from "../data/assets.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
 const baseIcon = "h-7 w-7 md:h-8 md:w-8";
@@ -63,6 +65,24 @@ const MusicIcon = ({ className = "" }) => (
   </svg>
 );
 
+const hobbyIcons = [
+  { path: "M3 9c1 2 3 3 6 3h6c3 0 5-1 6-3M7 12v3m10-3v3M7 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4z", color: "#b77925", dark: "#f3c879" },
+  { path: "M4 5h16v14H4zM8 5v8h3V5m2 0v8h3V5M9 13v6m6-6v6", color: "#b34c77", dark: "#f4a4cc" },
+  { path: "M3 8h18v12H3zM3 8l-1-4 17-3 1 4-17 3M8 3l3 4m4-5 3 4M10 11l5 3-5 3z", color: "#7452b5", dark: "#c5abff" },
+  { path: "M12 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM5 21v-2a7 7 0 0 1 14 0v2M4 11a2 2 0 0 1 0-4m16 4a2 2 0 0 0 0-4", color: "#147e9a", dark: "#85daed" },
+  { path: "M12 6C9 3 5 3 3 4v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-2-1-6-1-9 2v15", color: "#a46a12", dark: "#f5cc79" },
+  { path: "M2 19l7-11 4 6 3-4 6 9H2zm12-14h.01M8 10l2 2 2-1", color: "#31805b", dark: "#8cdbad" },
+  { path: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2v20M5 5c5 5 5 9 0 14M19 5c-5 5-5 9 0 14", color: "#b85720", dark: "#ffb483" },
+  { path: "M7 8l-4 4 4 4m10-8 4 4-4 4m-3-11-4 14", color: "#286ac0", dark: "#91c2ff" },
+];
+
+function HobbyIcon({ index }) {
+  const icon = hobbyIcons[index];
+  return <span className="jp-hobby-icon" style={{ "--hobby-light": icon.color, "--hobby-dark": icon.dark }}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={icon.path}/></svg>
+  </span>;
+}
+
 /* =========================================================
    SECTION
 ========================================================= */
@@ -90,14 +110,12 @@ function Section({ title, children }) {
 ========================================================= */
 
 function ProgressProjectCard({
-  number,
+  badge,
   eyebrow,
   title,
   description,
   progress,
   accent = "yellow",
-  logo = null,
-  subtitle = null,
   buttonLabel = null,
   onButtonClick = null,
 }) {
@@ -178,15 +196,15 @@ function ProgressProjectCard({
             <span
               className={[
                 "grid shrink-0 place-items-center rounded-lg border",
-                "h-7 w-7 text-[9px]",
-                "md:h-9 md:w-9 md:rounded-xl md:text-xs",
+                "h-10 w-10 p-1.5",
+                "md:h-12 md:w-12 md:rounded-xl",
                 "font-black",
                 a.badgeBorder,
                 a.badgeBg,
                 a.text,
               ].join(" ")}
             >
-              {number}
+              {badge}
             </span>
 
             <span
@@ -212,49 +230,14 @@ function ProgressProjectCard({
           </span>
         </div>
 
-        {logo ? (
-          <div className="mt-2.5 flex items-center gap-2.5 md:mt-5 md:gap-3">
-            <div
-              className={[
-                "grid shrink-0 place-items-center overflow-hidden",
-                "h-8 w-8 rounded-lg p-1",
-                "md:h-11 md:w-11 md:rounded-xl md:p-1.5",
-                "border",
-                a.badgeBorder,
-                a.badgeBg,
-              ].join(" ")}
-            >
-              <img loading="lazy" decoding="async"
-                src={logo}
-                alt={title}
-                className="h-full w-full object-contain"
-              />
-            </div>
-
-            <div className="min-w-0">
-              <h4 className="truncate text-sm font-black tracking-tight md:text-xl">
-                {title}
-              </h4>
-
-              {subtitle && (
-                <p className="truncate text-[7px] font-bold uppercase tracking-[0.12em] opacity-45 md:text-[10px] md:tracking-[0.16em]">
-                  {subtitle}
-                </p>
-              )}
-            </div>
-          </div>
-        ) : (
-          <h4 className="mt-2.5 text-sm font-black tracking-tight md:mt-5 md:text-xl">
-            {title}
-          </h4>
-        )}
+        <h4 className="mt-2.5 text-sm font-black tracking-tight md:mt-4 md:text-xl">{title}</h4>
 
         <p className="mt-1 text-[10px] leading-4 opacity-55 md:mt-2 md:text-sm md:leading-relaxed">
           {description}
         </p>
 
         <div className="mt-2.5 md:mt-5">
-          <div className="h-1.5 overflow-hidden rounded-full bg-base-300 md:h-2">
+          <div className="h-1.5 overflow-hidden rounded-full bg-base-300 md:h-2" role="progressbar" aria-label={title} aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100}>
             <div
               className={[
                 "h-full rounded-full",
@@ -413,11 +396,11 @@ function AboutModal({
             ? item.content({
                 close: onClose,
 
-                goToSection: (section) => {
+                goToSection: (section, projectId) => {
                   onClose();
 
                   requestAnimationFrame(() => {
-                    onSelectSection?.(section);
+                    onSelectSection?.(section, projectId);
                   });
                 },
               })
@@ -433,6 +416,23 @@ function AboutModal({
    ABOUT SECTION
 ========================================================= */
 
+const ABOUT_PORTRAITS = [
+  { src: "/img/work/portfolio/portfolio-hero.webp", es: "Juan Pablo García en su graduación", en: "Juan Pablo García at graduation" },
+  ...PERSONAL_PHOTOS,
+];
+
+function AboutPortrait({ index, spanish, mobile = false }) {
+  return (
+    <div className={`jp-about-portrait ${mobile ? "jp-about-portrait-mobile" : "jp-about-portrait-desktop"}`} role="img" aria-label={spanish ? "Fotografías de Juan Pablo García" : "Photographs of Juan Pablo García"}>
+      {ABOUT_PORTRAITS.map((photo, i) => (
+        <div key={photo.src} className={`jp-about-slide ${i === index ? "is-current" : ""}`} style={{ "--portrait-background": `url("${photo.src}")` }} aria-hidden="true">
+          <img src={photo.src} alt="" draggable={false} decoding="async" loading="lazy" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function AboutSection({ onSelectSection }) {
   const { language } = useLanguage();
   const spanish = language === "es";
@@ -442,6 +442,27 @@ export default function AboutSection({ onSelectSection }) {
   const aboutRef = useRef(null);
 
   const [isVisible, setIsVisible] = useState(false);
+  const [portraitIndex, setPortraitIndex] = useState(0);
+
+  useEffect(() => {
+    if (!isVisible) return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer;
+    const sync = () => {
+      window.clearInterval(timer);
+      if (!motion.matches && !document.hidden) {
+        timer = window.setInterval(() => setPortraitIndex((i) => (i + 1) % ABOUT_PORTRAITS.length), 4200);
+      }
+    };
+    sync();
+    motion.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(timer);
+      motion.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [isVisible]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -620,7 +641,7 @@ export default function AboutSection({ onSelectSection }) {
         ? "Hobbies & Estilo de Vida"
         : "Hobbies & Lifestyle",
 
-      image: "/img/jeypeehHobbies.webp",
+      image: "/img/about/jeypeehHobbies.webp",
 
       ring: "ring-[#0171DC]",
 
@@ -651,9 +672,9 @@ export default function AboutSection({ onSelectSection }) {
               <div
                 key={hobby.title}
                 className="
-                  group relative overflow-hidden
+                  jp-hobby-card group relative overflow-hidden
                   rounded-[1.15rem]
-                  border border-[#0171DC]/20
+                  border border-base-300
                   bg-base-200/45
                   p-3
                   transition-all duration-300
@@ -662,18 +683,7 @@ export default function AboutSection({ onSelectSection }) {
                 "
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className="
-                      grid h-7 w-7 place-items-center
-                      rounded-lg
-                      border border-[#0171DC]/25
-                      bg-[#0171DC]/10
-                      text-[9px] font-black
-                      text-[#0171DC]
-                    "
-                  >
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
+                  <HobbyIcon index={index} />
 
                   <span
                     className="
@@ -693,7 +703,7 @@ export default function AboutSection({ onSelectSection }) {
                   {hobby.title}
                 </h4>
 
-                <p className="mt-1 text-[10px] leading-4 opacity-55 md:text-xs">
+                <p className="mt-1 text-[11px] leading-relaxed opacity-70 md:text-sm">
                   {hobby.text}
                 </p>
               </div>
@@ -712,7 +722,7 @@ export default function AboutSection({ onSelectSection }) {
 
       title: spanish ? "Mis Proyectos" : "My Projects",
 
-      image: "/img/jeypeehProjects.webp",
+      image: "/img/about/jeypeehProjects.webp",
 
       ring: "ring-yellow-400",
 
@@ -765,24 +775,18 @@ export default function AboutSection({ onSelectSection }) {
 
           <div className="grid gap-2 md:gap-3">
             <ProgressProjectCard
-              number="01"
-              eyebrow={spanish ? "Pensando" : "Thinking"}
-              title={
-                spanish
-                  ? "Pensando en un nuevo proyecto"
-                  : "Thinking about a new project"
-              }
-              description={
-                spanish
-                  ? "Todavía estoy descubriendo qué viene después."
-                  : "Still figuring out what comes next."
-              }
-              progress={30}
+              badge={<img src={ASSETS.boing} alt="" className="h-full w-full object-contain" />}
+              eyebrow={spanish ? "En desarrollo" : "In progress"}
+              title="BOING"
+              description={spanish ? "Mi videojuego 3D sigue evolucionando: nuevas mecánicas, escenarios y detalles." : "My 3D game keeps evolving: new mechanics, environments and details."}
+              progress={50}
               accent="yellow"
+              buttonLabel={spanish ? "Ver en Proyectos" : "View in Work"}
+              onButtonClick={() => goToSection("work", "boing")}
             />
 
             <ProgressProjectCard
-              number="02"
+              badge={<BrandMark music label={spanish ? "Identidad musical" : "Music identity"} />}
               eyebrow={spanish ? "Música" : "Music"}
               title={
                 spanish
@@ -799,14 +803,9 @@ export default function AboutSection({ onSelectSection }) {
             />
 
             <ProgressProjectCard
-              number="03"
+              badge={<img src={ASSETS.volts} alt="" className="h-full w-full object-contain" />}
               eyebrow={spanish ? "Completado" : "Completed"}
               title="VOLTS"
-              subtitle={
-                spanish
-                  ? "Ecosistema Full Stack + IoT"
-                  : "Full-Stack + IoT Ecosystem"
-              }
               description={
                 spanish
                   ? "Hardware, móvil, cloud y software empresarial."
@@ -814,11 +813,10 @@ export default function AboutSection({ onSelectSection }) {
               }
               progress={100}
               accent="green"
-              logo="/img/volts/volts-logo.webp"
               buttonLabel={
                 spanish ? "Ver en Proyectos" : "View in Work"
               }
-              onButtonClick={() => goToSection("work")}
+              onButtonClick={() => goToSection("work", "volts")}
             />
           </div>
 
@@ -842,7 +840,7 @@ export default function AboutSection({ onSelectSection }) {
 
       title: spanish ? "Comunidades" : "Communities",
 
-      image: "/img/jeypeehCommunities.webp",
+      image: "/img/about/jeypeehCommunities.webp",
 
       ring: "ring-green-500",
 
@@ -903,7 +901,7 @@ export default function AboutSection({ onSelectSection }) {
                   "
                 >
                   <img loading="lazy" decoding="async"
-                    src="/img/calzadacode.jpg"
+                    src="/img/community/calzadacode.jpg"
                     alt="Calzada Code"
                     className="h-full w-full object-cover"
                   />
@@ -1001,7 +999,7 @@ export default function AboutSection({ onSelectSection }) {
           {/* MOBILE */}
 
           <div className="text-left md:hidden">
-            <div className="relative float-right mb-2 ml-4 w-[125px]">
+            <div className="relative float-right mb-2 ml-3 w-[clamp(125px,37vw,155px)]">
               <div
                 className="
                   relative overflow-hidden
@@ -1009,19 +1007,10 @@ export default function AboutSection({ onSelectSection }) {
                   border border-base-300
                   bg-base-100/40
                   shadow-xl
-                  rotate-[-2deg]
+                  jp-portrait-frame
                 "
               >
-                <img loading="lazy" decoding="async"
-                  src="/img/work/portfolio-hero.webp"
-                  alt="Juan Pablo García"
-                  className="
-                    h-[165px] w-full
-                    scale-[1.04]
-                    rotate-[2deg]
-                    object-cover
-                  "
-                />
+                <AboutPortrait index={portraitIndex} spanish={spanish} mobile />
               </div>
             </div>
 
@@ -1060,28 +1049,17 @@ export default function AboutSection({ onSelectSection }) {
                     border border-base-300
                     bg-base-100/40
                     shadow-2xl
-                    rotate-[-2deg]
-                    transition-all duration-500
-                    hover:-translate-y-1
-                    hover:rotate-0
+                    jp-portrait-frame
                   "
                 >
-                  <img loading="lazy" decoding="async"
-                    src="/img/work/portfolio-hero.webp"
-                    alt="Juan Pablo García"
-                    className="
-                      w-full
-                      max-h-[430px]
-                      scale-[1.03]
-                      rotate-[2deg]
-                      object-cover
-                    "
-                  />
+                  <AboutPortrait index={portraitIndex} spanish={spanish} />
                 </div>
               </div>
             </div>
           </div>
         </div>
+
+
 
         {/* =====================================================
             WHAT I DO

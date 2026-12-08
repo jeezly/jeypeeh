@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { skillAsset } from "../data/assets.js";
 import { useLanguage } from "../context/LanguageContext.jsx";
 
 const softSkillColors = [["#946000", "#f5c66b"], ["#075985", "#7dd3fc"], ["#166534", "#86efac"], ["#6d28a8", "#c4b5fd"], ["#0f766e", "#5eead4"], ["#a21caf", "#f0abfc"], ["#9a3412", "#fdba74"], ["#334155", "#cbd5e1"], ["#3f6212", "#bef264"], ["#4338ca", "#a5b4fc"], ["#047857", "#6ee7b7"], ["#92400e", "#fcd34d"], ["#b91c1c", "#fca5a5"], ["#be185d", "#f9a8d4"], ["#0369a1", "#7dd3fc"], ["#0e7490", "#67e8f9"], ["#9f1239", "#fda4af"], ["#1d4ed8", "#93c5fd"], ["#7e22ce", "#d8b4fe"], ["#c2410c", "#fdba74"]];
@@ -19,7 +20,7 @@ function SkillGrid({ items, compact = false }) {
           className="group rounded-2xl border border-base-300 bg-base-200/35 p-3 md:p-4 flex flex-col items-center justify-center text-center transition-all duration-300 hover:-translate-y-1 hover:bg-base-200"
         >
           <img loading="lazy" decoding="async"
-            src={`/img/${it.img}`}
+            src={skillAsset(it.img)}
             alt=""
             className="w-9 h-9 md:w-11 md:h-11 object-contain mb-3 transition-transform duration-300 group-hover:scale-110"
             onError={(e) => {
@@ -89,8 +90,8 @@ export default function SkillsSection() {
           { name: "Ruby", img: "ruby.png" },
           { name: "C#", img: "csharp.png" },
           { name: "Kotlin", img: "kotlin.png" },
-          { name: "Dart", img: "skills/dart.svg" },
-          { name: "GDScript", img: "skills/gdscript.svg" },
+          { name: "Dart", img: "dart.svg" },
+          { name: "GDScript", img: "gdscript.svg" },
         ],
       },
       {
@@ -103,9 +104,9 @@ export default function SkillsSection() {
         border: "border-cyan-400",
         items: [
           { name: "React", img: "React.png" },
-          { name: "Angular", img: "skills/angular.svg" },
-          { name: "PWA", img: "skills/pwa.svg" },
-          { name: "Responsive UI", img: "skills/responsive.svg" },
+          { name: "Angular", img: "angular.svg" },
+          { name: "PWA", img: "pwa.svg" },
+          { name: "Responsive UI", img: "responsive.svg" },
           { name: "Tailwind CSS", img: "tailwind.png" },
           { name: "DaisyUI", img: "daisyui.png" },
           { name: "Flowbite", img: "flowbite.png" },
@@ -124,10 +125,10 @@ export default function SkillsSection() {
         border: "border-green-400",
         items: [
           { name: "Node.js", img: "nodejs.png" },
-          { name: "Express", img: "skills/express.svg" },
+          { name: "Express", img: "express.svg" },
           { name: "ASP.NET Core", img: "dotnet.png" },
-          { name: "Zod", img: "skills/zod.svg" },
-          { name: "JWT / RBAC", img: "skills/auth.svg" },
+          { name: "Zod", img: "zod.svg" },
+          { name: "JWT / RBAC", img: "auth.svg" },
           { name: "Flask", img: "flask.png" },
           { name: "SQLAlchemy", img: "sqlalchemy.png" },
           { name: "Jakarta EE", img: "jakartaee.png" },
@@ -146,7 +147,7 @@ export default function SkillsSection() {
           { name: "MySQL", img: "mysql.png" },
           { name: "MongoDB", img: "mongodb.png" },
           { name: "MongoDB Compass", img: "mongodb.png" },
-          { name: "ETL", img: "skills/etl.svg" },
+          { name: "ETL", img: "etl.svg" },
           { name: "PyMongo", img: "mongodb.png" },
           { name: "PyMySQL", img: "pymysql.png" },
           { name: "JSON", img: "json.png" },
@@ -167,8 +168,8 @@ export default function SkillsSection() {
           { name: "Android Studio", img: "androidstudio.png" },
           { name: "Kotlin", img: "kotlin.png" },
           { name: "Metro", img: "metro.png" },
-          { name: "Flutter", img: "skills/flutter.svg" },
-          { name: "Dart", img: "skills/dart.svg" },
+          { name: "Flutter", img: "flutter.svg" },
+          { name: "Dart", img: "dart.svg" },
         ],
       },
       {
@@ -180,12 +181,12 @@ export default function SkillsSection() {
         accent: "text-amber-500",
         border: "border-amber-400",
         items: [
-          { name: "Godot", img: "skills/godot.svg" },
-          { name: "GDScript", img: "skills/gdscript.svg" },
-          { name: "3D Scenes", img: "skills/3d.svg" },
-          { name: "Jolt Physics", img: "skills/physics.svg" },
-          { name: "Game UI / HUD", img: "skills/hud.svg" },
-          { name: "Signals", img: "skills/signals.svg" },
+          { name: "Godot", img: "godot.svg" },
+          { name: "GDScript", img: "gdscript.svg" },
+          { name: "3D Scenes", img: "3d.svg" },
+          { name: "Jolt Physics", img: "physics.svg" },
+          { name: "Game UI / HUD", img: "hud.svg" },
+          { name: "Signals", img: "signals.svg" },
           { name: "Windows Export", img: "windows.png" },
         ],
       },
@@ -236,7 +237,7 @@ export default function SkillsSection() {
         border: "border-orange-400",
         items: [
           { name: "MongoDB Atlas", img: "mongodb.png" },
-          { name: "Firebase", img: "skills/firebase.svg" },
+          { name: "Firebase", img: "firebase.svg" },
           { name: "Google Cloud", img: "googlecloud.png" },
           { name: "Cloudinary", img: "cloudinary.png" },
           { name: "Twilio", img: "twilio.png" },
@@ -254,8 +255,8 @@ export default function SkillsSection() {
         border: "border-red-400",
         items: [
           { name: "Arduino", img: "arduino.png" },
-          { name: "ESP32", img: "skills/esp32.svg" },
-          { name: "Bluetooth", img: "skills/bluetooth.svg" },
+          { name: "ESP32", img: "esp32.svg" },
+          { name: "Bluetooth", img: "bluetooth.svg" },
           { name: "IoT Basics", img: "iot.png" },
           { name: "Sensors", img: "iot.png" },
         ],

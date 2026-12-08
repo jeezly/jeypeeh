@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { useSearchParams } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext.jsx";
 import { projects, moreProjects, localizeProject } from "../features/work/projects.js";
+import BrandMark from "../app/UI/BrandMark.jsx";
+import { ASSETS } from "../data/assets.js";
 import { useDialogFocus, useMediaQuery } from "../app/UI/accessibility.js";
 
 function Section({ children }) {
@@ -290,8 +292,7 @@ function ProjectLogo({
   const a =
     getAccent(project.accent);
 
-  const scale =
-    project.logoScale ?? 1;
+  const scale = project.id === "myspa2" ? 1.28 : (project.logoScale ?? 1);
 
   const sizeClass =
     size === "hero"
@@ -299,6 +300,10 @@ function ProjectLogo({
       : size === "lg"
       ? "h-14 w-14 md:h-16 md:w-16 rounded-2xl"
       : "h-11 w-11 rounded-xl";
+
+  if (project.themedLogo) {
+    return <BrandMark className={`jp-portfolio-modal-mark jp-portfolio-modal-mark-${size}`} />;
+  }
 
   return (
     <div
@@ -392,7 +397,7 @@ function CarouselArrow({
    AUTO CAROUSEL
 ========================================================= */
 
-function AutoCarousel({ images = [], title, accent = "blue", height = "h-[260px] md:h-[360px]", fit = "contain", arrows = true, dots = true, interval = 3300, padding = true }) {
+function AutoCarousel({ images = [], title, accent = "blue", height = "h-[260px] md:h-[360px]", fit = "contain", arrows = true, dots = true, interval = 3300, padding = true, portraitGallery = false }) {
   const { language } = useLanguage();
   const spanish = language === "es";
   const cleanImages = images.filter(Boolean);
@@ -438,7 +443,7 @@ function AutoCarousel({ images = [], title, accent = "blue", height = "h-[260px]
     onBlurCapture={e => { if (!e.currentTarget.contains(e.relatedTarget)) setKeyboardFocus(false); }}
     onPointerDown={() => setKeyboardFocus(false)}
     className={`relative overflow-hidden ${height}`}>
-    <img key={cleanImages[current]} src={cleanImages[current]} loading="lazy" decoding="async" alt={`${title} · ${current + 1}/${count}`} className={`absolute inset-0 h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"} ${padding && fit !== "cover" ? "p-3 sm:p-4" : ""}`} />
+    <img key={cleanImages[current]} src={cleanImages[current]} loading="lazy" decoding="async" alt={`${title} · ${current + 1}/${count}`} className={`jp-carousel-image absolute inset-0 h-full w-full ${fit === "cover" ? "object-cover" : "object-contain"} ${portraitGallery ? "jp-work-portrait" : padding && fit !== "cover" ? "p-3 sm:p-4" : ""}`} />
     {arrows && count > 1 && <><CarouselArrow direction="left" onClick={() => move(-1)} accent={accent} label={spanish ? "Imagen anterior" : "Previous image"}/><CarouselArrow direction="right" onClick={() => move(1)} accent={accent} label={spanish ? "Imagen siguiente" : "Next image"}/></>}
     {dots && count > 1 && <div className="absolute bottom-2 inset-x-0 z-20 flex flex-wrap justify-center items-center gap-1">
       {cleanImages.map((img,i) => <button key={`${img}-${i}`} type="button" onClick={() => select(i)} aria-label={`${spanish ? "Imagen" : "Image"} ${i+1}`} aria-pressed={i===current} className="grid place-items-center w-6 h-6 rounded-full bg-black/65"><span className={`h-2 rounded-full bg-white ${i===current ? "w-4" : "w-2 opacity-65"}`}/></button>)}
@@ -483,8 +488,9 @@ function FeaturedProject({
 
   return (
     <article
+      id={`featured-project-${project.id}`}
       className={[
-        "relative overflow-hidden",
+        "relative overflow-hidden scroll-mt-28",
         mobile
           ? "rounded-[1.8rem]"
           : "rounded-[2rem] md:rounded-[2.75rem]",
@@ -686,7 +692,8 @@ function FeaturedProject({
                 ? "h-[210px]"
                 : "h-[260px] md:h-[360px]"
             }
-            arrows
+            arrows={false}
+            dots={false}
             fit="contain"
           />
         </div>
@@ -699,23 +706,18 @@ function FeaturedProject({
    MOBILE FEATURED CAROUSEL
    VOLTS / MySpa2 / BOING!
 
-   - Smooth horizontal slide
-   - Autoplay resets after every manual change
-   - No abrupt remounting
+   - Logo selectors choose the featured project
+   - Each project has its own automatic image carousel
 ========================================================= */
 
-function MobileFeaturedCarousel({ projects, onOpen }) {
+function MobileFeaturedCarousel({ projects, onOpen, activeProject, onSelectProject }) {
   const { language } = useLanguage(); const spanish = language === "es";
-  const [index, setIndex] = useState(0);
   if (!projects.length) return null;
-  const current = index % projects.length;
-  const move = delta => setIndex(i => (i + delta + projects.length) % projects.length);
+  const current = Math.max(0, projects.findIndex(project => project.id === activeProject));
   return <div className="md:hidden" role="group" aria-label={spanish ? "Proyectos destacados" : "Featured projects"}>
     <FeaturedProject key={projects[current].id} project={projects[current]} onOpen={onOpen} mobile />
-    <div className="mt-4 flex items-center justify-center gap-3">
-      <button type="button" className="btn btn-circle btn-outline" onClick={()=>move(-1)} aria-label={spanish ? "Proyecto anterior" : "Previous project"}>‹</button>
-      {projects.map((project,i)=><button key={project.id} type="button" className={`btn btn-sm ${i===current ? "bg-[#0171DC] text-white" : "btn-outline"}`} aria-pressed={i===current} onClick={()=>setIndex(i)}>{i+1}<span className="sr-only"> {project.title}</span></button>)}
-      <button type="button" className="btn btn-circle btn-outline" onClick={()=>move(1)} aria-label={spanish ? "Proyecto siguiente" : "Next project"}>›</button>
+    <div className="mt-4 flex items-center justify-center gap-3" role="group" aria-label={spanish ? "Elegir proyecto" : "Choose project"}>
+      {projects.map((project,i)=><button key={project.id} type="button" className="jp-featured-selector" aria-label={project.title} aria-pressed={i===current} onClick={()=>onSelectProject(project.id)}><img src={project.logo || project.img} alt="" loading="lazy" decoding="async" /></button>)}
     </div>
   </div>;
 }
@@ -774,12 +776,12 @@ function MoreProjects({
               </div>
 
               {/* visual OG */}
-              <div className="relative w-full aspect-[4/3] overflow-hidden grid place-items-center shrink-0 bg-base-200/50 isolate">
+              <div className={`relative w-full aspect-[4/3] overflow-hidden grid place-items-center shrink-0 bg-base-200/50 isolate ${project.themedLogo ? "jp-portfolio-card-visual" : ""}`}>
                 {/* base rellena completa */}
-                <div className="absolute inset-0 bg-base-200/50" />
+                {!project.themedLogo && <div className="absolute inset-0 bg-base-200/50" />}
 
                 {/* gradiente OG, pero ahora sí rellena todo */}
-                <div
+                {!project.themedLogo && <div
                   className="absolute inset-0 pointer-events-none"
                   style={{
                     background: `linear-gradient(
@@ -790,9 +792,9 @@ function MoreProjects({
                       rgba(15, 23, 42, 0.46) 100%
                     )`,
                   }}
-                />
+                />}
 
-                <img loading="lazy" decoding="async"
+                {project.themedLogo ? <span className="jp-archive-brand"><BrandMark /></span> : <img loading="lazy" decoding="async"
                   src={project.logo || project.img}
                   alt={project.title}
                   className={[
@@ -802,9 +804,9 @@ function MoreProjects({
                       ? "p-3 scale-[1.15]"
                       : "p-6 md:p-8",
                   ].join(" ")}
-                />
+                />}
 
-                <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />
+                {!project.themedLogo && <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent pointer-events-none" />}
 
                 <span
                   className={[
@@ -877,6 +879,7 @@ function DesktopBrandPanel({
         "text-center",
         "bg-gradient-to-br",
         a.gradient,
+        project.themedLogo ? "jp-portfolio-brand-panel" : "",
       ].join(" ")}
     >
       <div
@@ -946,6 +949,7 @@ function DesktopProjectCarousel({
         arrows
         dots
         interval={3400}
+        portraitGallery={project.themedLogo}
         padding
       />
     </div>
@@ -959,7 +963,21 @@ function DesktopProjectCarousel({
 function BoingVideo({ project }) {
   const { language } = useLanguage();
   if (project.id !== "boing" || !import.meta.env.VITE_BOING_VIDEO_AVAILABLE) return null;
-  return <div className="mt-3 shrink-0"><details className="rounded-xl border border-base-300 p-2"><summary className="cursor-pointer font-bold text-sm">{language === "es" ? "Ver gameplay de la beta" : "Watch beta gameplay"}</summary><VisibleAutoplayVideo className="mt-2 w-full max-h-[34vh] bg-black rounded-lg" poster={project.img} src="/img/work/boing-gameplay.mp4" /></details></div>;
+  return <div className="mt-3 shrink-0"><details className="rounded-xl border border-base-300 p-2"><summary className="cursor-pointer font-bold text-sm">{language === "es" ? "Ver gameplay de la beta" : "Watch beta gameplay"}</summary><VisibleAutoplayVideo className="mt-2 w-full max-h-[34vh] bg-black rounded-lg" poster={project.img} src="/img/work/boing/boing-gameplay.mp4" /></details></div>;
+}
+
+function PortfolioIdentity({ project }) {
+  const { language } = useLanguage();
+  if (project.id !== "portfolio") return null;
+  const logos = [["VOLTS", ASSETS.volts], ["MySpa2", ASSETS.myspa2], ["BOING", ASSETS.boing], ["EcoReco", ASSETS.ecoReco]];
+  return <section className="mt-4 shrink-0" aria-label={language === "es" ? "Identidades creativas" : "Creative identities"}>
+    <h4 className="text-xs font-black uppercase tracking-wider opacity-75">{language === "es" ? "Mis proyectos & música" : "My projects & music"}</h4>
+    <div className="jp-identity-grid mt-2">
+      {logos.map(([name, logo]) => <div className="jp-identity-tile" key={name}><img src={logo} alt="" loading="lazy" decoding="async"/><span>{name}</span></div>)}
+      <div className="jp-identity-tile"><BrandMark music label="Jeypeeh Music"/><span>Music</span></div>
+      <div className="jp-identity-tile"><img src={ASSETS.musicCover} alt="" loading="lazy" decoding="async"/><span>febdiss</span></div>
+    </div>
+  </section>;
 }
 
 function DesktopProjectContent({
@@ -1031,8 +1049,9 @@ function DesktopProjectContent({
 
       {project.illustratedCover && <p className="mt-3 text-xs opacity-70">{spanish ? "Portada ilustrada del proyecto. Capturas reales pendientes." : "Illustrated project cover. Actual screenshots pending."}</p>}
       <BoingVideo project={project} />
+      <PortfolioIdentity project={project} />
       {!project.archive && (project.shots?.length > 0 || project.img) && (
-        <div className="mt-4 min-h-[220px] flex-1">
+        <div className={`mt-4 flex-1 ${project.themedLogo ? "min-h-[340px]" : "min-h-[220px]"}`}>
           <DesktopProjectCarousel
             project={
               project
@@ -1149,10 +1168,11 @@ function MobileVisual({
   return (
     <div
       className={[
-        "relative h-[235px]",
+        project.themedLogo ? "relative h-[360px] sm:h-[420px]" : "relative h-[235px]",
         "overflow-hidden",
         "bg-gradient-to-br",
         a.gradient,
+        project.themedLogo ? "jp-portfolio-brand-panel" : "",
       ].join(" ")}
     >
       <div
@@ -1201,6 +1221,7 @@ function MobileVisual({
           fit="contain"
           arrows
           dots
+          portraitGallery={project.themedLogo}
           padding
         />
       </div>
@@ -1278,6 +1299,7 @@ function MobileProjectContent({
 
       {project.illustratedCover && <p className="mt-3 text-xs opacity-70">{spanish ? "Portada ilustrada del proyecto. Capturas reales pendientes." : "Illustrated project cover. Actual screenshots pending."}</p>}
       <BoingVideo project={project} />
+      <PortfolioIdentity project={project} />
       {(project.repo ||
         project.live) && (
         <div className="mt-3 flex gap-2">
@@ -1886,6 +1908,7 @@ function MusicPage() {
           {spanish ? "Música" : "Music"}
         </p>
 
+        <div className="mx-auto mb-4 h-16 w-16 rounded-2xl border border-base-300 bg-base-200/60 p-2"><BrandMark music label="Jeypeeh Music" /></div>
         <h3 className="text-2xl md:text-4xl font-extrabold tracking-tight">
           {spanish ? "Lado creativo" : "Creative side"}
         </h3>
@@ -1976,13 +1999,8 @@ export default function WorkSection({ requestedProject, onRequestHandled } = {})
     setSelectedProject,
   ] = useState(null);
 
-  useEffect(() => {
-    if (!requestedProject) return;
-    const target = localizedProjects.find(p => p.id === requestedProject);
-    if (requestedProject === "__archive__") setActiveTab("dev");
-    else if (target) { setActiveTab("dev"); setSelectedProject(target); }
-    onRequestHandled?.();
-  }, [requestedProject, localizedProjects, onRequestHandled]);
+  const [activeFeaturedProject, setActiveFeaturedProject] = useState("volts");
+  const [scrollTarget, setScrollTarget] = useState(null);
 
   const closeProject = useCallback(() => setSelectedProject(null), []);
   const [searchParams] =
@@ -2018,6 +2036,36 @@ export default function WorkSection({ requestedProject, onRequestHandled } = {})
         ),
       [localizedProjects]
     );
+
+  useEffect(() => {
+    if (!requestedProject) return;
+    const target = featuredProjects.find(project => project.id === requestedProject);
+    if (target) {
+      setActiveTab("dev");
+      setActiveFeaturedProject(target.id);
+      setScrollTarget(`featured-project-${target.id}`);
+    } else if (requestedProject === "__archive__") {
+      setActiveTab("dev");
+      setScrollTarget("project-archive");
+    } else {
+      onRequestHandled?.();
+    }
+  }, [requestedProject, featuredProjects, onRequestHandled]);
+
+  useEffect(() => {
+    if (!scrollTarget || activeTab !== "dev") return;
+    let secondFrame;
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        const target = document.getElementById(scrollTarget);
+        if (!target) return;
+        target.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        setScrollTarget(null);
+        onRequestHandled?.();
+      });
+    });
+    return () => { cancelAnimationFrame(firstFrame); cancelAnimationFrame(secondFrame); };
+  }, [scrollTarget, activeTab, activeFeaturedProject, desktop, onRequestHandled]);
 
   return (
     <Section>
@@ -2099,6 +2147,8 @@ export default function WorkSection({ requestedProject, onRequestHandled } = {})
             =============================================== */}
 
             {!desktop && <MobileFeaturedCarousel
+              activeProject={activeFeaturedProject}
+              onSelectProject={setActiveFeaturedProject}
               projects={
                 featuredProjects
               }

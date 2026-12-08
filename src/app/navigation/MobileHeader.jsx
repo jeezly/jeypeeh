@@ -1,3 +1,4 @@
+import { ASSETS } from "../../data/assets.js";
 import ThemeToggle from "./ThemeToggle.jsx";
 import LanguageToggle from "./LanguageToggle.jsx";
 
@@ -30,7 +31,7 @@ export default function MobileHeader() {
           title="Volver al inicio"
         >
           <img
-            src="/img/LogojeypeehWhite.png"
+            src={ASSETS.brandOnLight}
             alt="Jeypeeh"
             className="
               theme-logo-light
@@ -42,7 +43,7 @@ export default function MobileHeader() {
           />
 
           <img
-            src="/img/LogoJeypeeh.png"
+            src={ASSETS.brandOnDark}
             alt="Jeypeeh"
             className="
               theme-logo-skull

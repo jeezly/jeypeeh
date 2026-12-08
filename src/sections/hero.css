@@ -14,8 +14,12 @@
 .jp-hero-quote{font-size:14px;font-style:italic;color:#f1f5fc;margin:10px 0 0;text-shadow:0 1px 5px #08295690}
 .jp-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 25px;margin-top:19px}
 .jp-hero-actions a,.jp-hero-actions button{font-size:14px;font-weight:750;min-height:44px;display:inline-flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;transition:color .2s,background .2s}
-.jp-hero-primary{background:#fff;color:#123c66;padding:0 20px;border:0;border-radius:4px;box-shadow:0 4px 14px #06234e20}
-.jp-hero-primary:hover{background:#deefff;color:#0b2c4e}
+/* Explicit contrast on the photo in both themes; never inherit button colors. */
+.jp-hero .jp-hero-primary{background:#0754aa;color:#fff;padding:0 20px;border:1px solid #ffffff45;border-radius:8px;box-shadow:0 4px 16px #06234e50;appearance:none}
+.jp-hero .jp-hero-primary:hover{background:#06458e;color:#fff}
+html[data-theme="skull"] .jp-hero .jp-hero-primary{background:#9ed4ff;color:#082e55;border-color:#c6e7ff}
+html[data-theme="skull"] .jp-hero .jp-hero-primary:hover{background:#c6e7ff;color:#082e55}
+.jp-hero .jp-hero-primary span{color:inherit}
 .jp-hero-primary span{font-size:18px;line-height:1}
 .jp-hero-resume{color:white;border-bottom:1px solid #eaf3ff;min-height:38px!important}
 .jp-hero-resume:hover,.jp-hero-socials a:hover{color:#b6e0ff}
@@ -33,7 +37,7 @@
  .jp-hero-status{font-size:11px;margin-bottom:8px}.jp-hero-kicker{font-size:clamp(12px,3.65vw,17px)}
  .jp-hero-quote{font-size:12px;margin-top:8px}
  .jp-hero-actions{margin-top:12px;gap:12px 18px}.jp-hero-actions a,.jp-hero-actions button{font-size:12px}
- .jp-hero-primary{padding-inline:14px}.jp-hero-socials{left:4%;bottom:3px;gap:3px 6px}
+ .jp-hero .jp-hero-primary{padding-inline:14px}.jp-hero-socials{left:4%;bottom:3px;gap:3px 6px}
 }
 /* Short landscape viewports keep the figure in frame and tighten the sky copy. */
 @media (min-aspect-ratio: 2/1) and (min-width:768px){
@@ -49,3 +53,18 @@
  .jp-hero-status{margin-bottom:6px}.jp-hero-actions{margin-top:9px}
 }
 @media(prefers-reduced-motion:reduce){.jp-hero *{transition:none!important}}
+
+/* Entry: one staggered sequence on mount, with no layout shifts. */
+@keyframes jp-hero-reveal {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .jp-hero-copy > * { animation: jp-hero-reveal .78s cubic-bezier(.18,.8,.23,1) both; }
+  .jp-hero-copy > :nth-child(1) { animation-delay: .06s; }
+  .jp-hero-copy > :nth-child(2) { animation-delay: .17s; }
+  .jp-hero-copy > :nth-child(3) { animation-delay: .29s; }
+  .jp-hero-copy > :nth-child(4) { animation-delay: .40s; }
+  .jp-hero-copy > :nth-child(5) { animation-delay: .52s; }
+  .jp-hero-socials { animation: jp-hero-reveal .7s ease-out .62s both; }
+}

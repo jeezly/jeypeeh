@@ -258,3 +258,47 @@ html[data-theme="skull"] .softskills-chip { --skill-color:var(--skill-dark); }
   .softskills-group { flex-wrap:wrap; justify-content:center; padding-right:0; }
   .softskills-copy { display:none; }
 }
+
+/* Jeypeeh 2.6 — personal identity, gallery and featured work */
+.jp-brand-mark{position:relative;display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0;color:var(--color-base-content);}
+.jp-brand-mark img{grid-area:1/1;width:100%;height:100%;object-fit:contain;}
+.jp-brand-mark-music img{width:82%;height:82%;align-self:start;justify-self:start;}
+.jp-brand-note{position:absolute;right:-3%;bottom:-3%;width:48%;height:48%;padding:2px;border-radius:5px;background:var(--color-base-100);color:var(--color-base-content);}
+/* Original free-standing Portfolio logo, using the same two theme assets as the header. */
+.jp-portfolio-card-visual{background:linear-gradient(145deg,#e9f4fc 0%,#dce9f3 48%,#c2d6e7 100%);}
+html[data-theme="skull"] .jp-portfolio-card-visual{background:linear-gradient(150deg,#172c3d 0%,#151d29 56%,#0d1117 100%);}
+.jp-archive-brand{position:relative;z-index:11;display:grid;place-items:center;width:min(58%,235px);aspect-ratio:1;transition:transform .35s ease;}
+.group:hover .jp-archive-brand{transform:scale(1.04);}
+.jp-portfolio-modal-mark{flex-shrink:0;width:64px;height:64px;}
+.jp-portfolio-modal-mark-lg{width:90px;height:90px;}
+.jp-portfolio-modal-mark-hero{width:clamp(155px,18vw,218px);height:clamp(155px,18vw,218px);}
+.jp-portfolio-brand-panel{background:linear-gradient(145deg,#e9f4fc,#c2d6e7);}
+html[data-theme="skull"] .jp-portfolio-brand-panel{background:linear-gradient(145deg,#172c3d,#0d1117);}
+html[data-theme="light"] .jp-portfolio-brand-panel h3{color:#102338;}
+html[data-theme="light"] .jp-portfolio-brand-panel p{color:#17496b;}
+/* Passive portrait carousel, preserving every original image's aspect ratio. */
+.jp-portrait-frame{transform:rotate(-2deg);transition:transform .45s cubic-bezier(.2,.75,.3,1),box-shadow .45s ease;touch-action:pan-y;}
+@media(hover:hover) and (pointer:fine){.jp-portrait-frame:hover{transform:translateY(-5px) rotate(0deg);box-shadow:0 16px 36px #0171dc29;}}
+.jp-portrait-frame:active{transform:translateY(-2px) rotate(0deg);box-shadow:0 9px 26px #0171dc33;}
+.jp-about-portrait{position:relative;isolation:isolate;overflow:hidden;width:100%;pointer-events:none;user-select:none;background:var(--color-base-200);}
+.jp-about-portrait-mobile{height:clamp(165px,45vw,190px);}
+.jp-about-portrait-desktop{aspect-ratio:3/2;}
+.jp-about-slide{position:absolute;inset:0;opacity:0;transition:opacity .85s ease-in-out;overflow:hidden;}
+.jp-about-slide::before{content:"";position:absolute;inset:-20px;background-image:var(--portrait-background);background-size:cover;background-position:center;filter:blur(20px);opacity:.38;}
+.jp-about-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;}
+.jp-about-slide.is-current{opacity:1;z-index:1;}
+.jp-carousel-image.jp-work-portrait{object-fit:contain;padding:10px 40px 38px;}
+@media(prefers-reduced-motion:reduce){.jp-portrait-frame,.jp-about-slide{transition:none;}.jp-portrait-frame,.jp-portrait-frame:hover,.jp-portrait-frame:active{transform:none;}}
+.jp-hobby-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;--hobby-color:var(--hobby-light);color:var(--hobby-color);background:color-mix(in srgb,var(--hobby-color) 13%,transparent);border:1px solid color-mix(in srgb,var(--hobby-color) 24%,transparent);}
+html[data-theme="skull"] .jp-hobby-icon{--hobby-color:var(--hobby-dark);}
+.jp-hobby-icon svg{width:22px;height:22px;}
+.jp-hobby-card{transition:transform .25s,border-color .25s;}
+.jp-featured-selector{display:grid;place-items:center;width:54px;height:54px;padding:7px;border:1px solid var(--color-base-300);border-radius:15px;background:var(--color-base-100);cursor:pointer;transition:border-color .2s,transform .2s,box-shadow .2s;}
+.jp-featured-selector img{width:100%;height:100%;object-fit:contain;}
+.jp-featured-selector[aria-pressed="true"]{border:2px solid #0171dc;box-shadow:0 0 0 3px #0171dc24;transform:translateY(-2px);}
+.jp-identity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;}
+.jp-identity-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:8px;border:1px solid var(--color-base-300);background:var(--color-base-200);border-radius:11px;font-size:10px;font-weight:700;}
+.jp-identity-tile>img,.jp-identity-tile>.jp-brand-mark{width:37px;height:37px;object-fit:contain;}
+@keyframes jp-image-in{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){.jp-carousel-image{animation:jp-image-in .45s ease-out both;}}
+@media(prefers-reduced-motion:reduce){.jp-hobby-card,.jp-featured-selector,.jp-archive-brand{transition:none!important;}}

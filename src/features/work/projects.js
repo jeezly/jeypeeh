@@ -1,3 +1,5 @@
+import { ASSETS, PERSONAL_PHOTOS } from "../../data/assets.js";
+
 export const projects = [
   {
     id: "volts",
@@ -6,26 +8,26 @@ export const projects = [
     year: "2026",
     accent: "green",
 
-    logo: "/img/volts/volts-logo.webp",
-    img: "/img/volts/volts-robot.webp",
+    logo: ASSETS.volts,
+    img: "/img/work/volts/volts-robot.webp",
 
-    shots: ["/img/volts/volts-robot2.jpeg"],
+    shots: ["/img/work/volts/volts-robot2.jpeg"],
 
     modalHero:
-      "/img/volts/volts-cartel-portfolio.webp",
+      "/img/work/volts/volts-cartel-portfolio.webp",
 
     videos: [
       {
         title: "Robot & IoT",
-        src: "/img/volts/volts-iot.mp4",
+        src: "/img/work/volts/volts-iot.mp4",
       },
       {
         title: "Android App",
-        src: "/img/volts/volts-app.mp4",
+        src: "/img/work/volts/volts-app.mp4",
       },
       {
         title: "Enterprise Web Platform",
-        src: "/img/volts/volts-web.mp4",
+        src: "/img/work/volts/volts-web.mp4",
       },
     ],
 
@@ -82,14 +84,14 @@ export const projects = [
     "eyebrow": "Full-Stack Wellness Platform + PWA",
     "year": "2026",
     "accent": "sage",
-    "logo": "/img/work/myspa2-brand.webp",
-    "img": "/img/work/myspa2-hero.webp",
+    "logo": ASSETS.myspa2,
+    "img": "/img/work/myspa2/myspa2-hero.webp",
     "shots": [
-      "/img/work/myspa2-1.webp",
-      "/img/work/myspa2-2.webp",
-      "/img/work/myspa2-5.webp",
-      "/img/work/myspa2-3.webp",
-      "/img/work/myspa2-4.webp",
+      "/img/work/myspa2/myspa2-1.webp",
+      "/img/work/myspa2/myspa2-2.webp",
+      "/img/work/myspa2/myspa2-5.webp",
+      "/img/work/myspa2/myspa2-3.webp",
+      "/img/work/myspa2/myspa2-4.webp",
     ],
     "desc": "A full-stack spa management platform with a customer-facing PWA, online reservations, staff workflows and an administrative dashboard.",
     "story": "MySpa2 connects the customer experience with the daily operations of a spa. Clients can explore rooms and treatments, manage reservations and review their service history. Staff manage appointments, attendance and treatments, while administrators oversee branches, inventory and operational analytics. The project combines role-based access, session authentication, input validation and an installable PWA in a single full-stack demonstration.",
@@ -128,16 +130,16 @@ export const projects = [
     "eyebrow": "3D Arcade Survival Game",
     "year": "2026",
     "accent": "orange",
-    "logo": "/img/work/boing-logo.png",
-    "img": "/img/work/boing-hero.webp",
+    "logo": ASSETS.boing,
+    "img": "/img/work/boing/boing-hero.webp",
     "shots": [
-      "/img/work/boing-1.webp",
-      "/img/work/boing-2.webp",
-      "/img/work/boing-3.webp",
-      "/img/work/boing-4.webp",
-      "/img/work/boing-5.webp",
-      "/img/work/boing-6.webp",
-      "/img/work/boing-7.webp"
+      "/img/work/boing/boing-1.webp",
+      "/img/work/boing/boing-2.webp",
+      "/img/work/boing/boing-3.webp",
+      "/img/work/boing/boing-4.webp",
+      "/img/work/boing/boing-5.webp",
+      "/img/work/boing/boing-6.webp",
+      "/img/work/boing/boing-7.webp"
     ],
     "desc": "An early, playable 3D arcade survival game set in a Mexican grocery store. This is the beginning of an ongoing game development journey, not the final release.",
     "story": "BOING! turns a Mexican grocery store into an arcade survival arena. Play as Mango or Guanábana, switch between first- and third-person views, face Pepsín and Polar, collect power-ups and upgrade weapons at Tacos Don Plomazo. Built in Godot with reusable scenes, GDScript, procedural animation and signal-driven UI, the academic beta includes configurable difficulty and match duration and a Windows export. This beta is a starting point: I plan to keep learning and improving the art, environments, mechanics and overall polish.",
@@ -179,13 +181,13 @@ export const moreProjects = [
     year: "2026",
     accent: "forest",
 
-    logo: "/img/work/casa-leon-logo.png",
-    img: "/img/work/casa-leon-hero.webp",
+    logo: "/img/work/casa-leon/casa-leon-logo.png",
+    img: "/img/work/casa-leon/casa-leon-hero.webp",
 
     shots: [
-      "/img/work/casa-leon-1.webp",
-      "/img/work/casa-leon-2.webp",
-      "/img/work/casa-leon-3.png",
+      "/img/work/casa-leon/casa-leon-1.webp",
+      "/img/work/casa-leon/casa-leon-2.webp",
+      "/img/work/casa-leon/casa-leon-3.png",
     ],
 
     desc:
@@ -238,13 +240,13 @@ export const moreProjects = [
     year: "2026",
     accent: "red",
 
-    logo: "/img/pokedexapp.png",
-    img: "/img/work/jpokedex2-hero.png",
+    logo: "/img/work/pokedex/pokedexapp.png",
+    img: "/img/work/jpokedex2/jpokedex2-hero.png",
 
     shots: [
-      "/img/work/jpokedex2-1.png",
-      "/img/work/jpokedex2-2.png",
-      "/img/work/jpokedex2-3.webp",
+      "/img/work/jpokedex2/jpokedex2-1.png",
+      "/img/work/jpokedex2/jpokedex2-2.png",
+      "/img/work/jpokedex2/jpokedex2-3.webp",
     ],
 
     desc:
@@ -290,9 +292,9 @@ export const moreProjects = [
     "eyebrow": "Waste Collection Management · Mobile + API",
     "year": "2026",
     "accent": "forest",
-    "logo": "/img/work/ecoreco-brand.webp",
-    "img": "/img/work/ecoreco-admin.webp",
-    "shots": ["/img/work/ecoreco-login.webp", "/img/work/ecoreco-admin.webp", "/img/work/ecoreco-routes.webp", "/img/work/ecoreco-waste.webp", "/img/work/ecoreco-collection.webp", "/img/work/ecoreco-manifest.webp", "/img/work/ecoreco-cash.webp", "/img/work/ecoreco-client.webp"],
+    "logo": "/img/work/ecoreco/ecoreco-brand.webp",
+    "img": "/img/work/ecoreco/ecoreco-admin.webp",
+    "shots": ["/img/work/ecoreco/ecoreco-login.webp", "/img/work/ecoreco/ecoreco-admin.webp", "/img/work/ecoreco/ecoreco-routes.webp", "/img/work/ecoreco/ecoreco-waste.webp", "/img/work/ecoreco/ecoreco-collection.webp", "/img/work/ecoreco/ecoreco-manifest.webp", "/img/work/ecoreco/ecoreco-cash.webp", "/img/work/ecoreco/ecoreco-client.webp"],
     "desc": "Flutter app and backend for coordinating waste collection, routes, contracts, drivers and customer services.",
     "story": "EcoReco connects operations, drivers, customers and administration through a Flutter application and an Express API backed by MongoDB Atlas. The code includes scheduled and published routes, contract-based visits, arrival and service records, signatures and photo evidence, PDF manifests, payments and shift reconciliation. Academic team project. The documentation reports backend unit tests, Flutter widget tests and cloud readiness verification.",
     "tools": [
@@ -330,13 +332,13 @@ export const moreProjects = [
     year: "2025",
     accent: "purple",
 
-    logo: "/img/ryan.png",
-    img: "/img/ryan.png",
+    logo: "/img/work/instaxia/ryan.png",
+    img: "/img/work/instaxia/ryan.png",
 
     shots: [
-      "/img/work/instaxia-1.webp",
-      "/img/work/instaxia-2.png",
-      "/img/work/instaxia-3.png",
+      "/img/work/instaxia/instaxia-1.webp",
+      "/img/work/instaxia/instaxia-2.png",
+      "/img/work/instaxia/instaxia-3.png",
     ],
 
     desc:
@@ -374,13 +376,13 @@ export const moreProjects = [
     year: "2024",
     accent: "green",
 
-    logo: "/img/auto.png",
-    img: "/img/auto.png",
+    logo: "/img/work/vehicle-reports/auto.png",
+    img: "/img/work/vehicle-reports/auto.png",
 
     shots: [
-      "/img/work/vehicle-reports-1.png",
-      "/img/work/vehicle-reports-2.png",
-      "/img/work/vehicle-reports-3.png",
+      "/img/work/vehicle-reports/vehicle-reports-1.png",
+      "/img/work/vehicle-reports/vehicle-reports-2.png",
+      "/img/work/vehicle-reports/vehicle-reports-3.png",
     ],
 
     desc:
@@ -429,13 +431,13 @@ export const moreProjects = [
     year: "2023",
     accent: "pink",
 
-    logo: "/img/appmedik.png",
-    img: "/img/appmedik.png",
+    logo: "/img/work/appmedik/appmedik.png",
+    img: "/img/work/appmedik/appmedik.png",
 
     shots: [
-      "/img/work/appmedik-1.png",
-      "/img/work/appmedik-2.png",
-      "/img/work/appmedik-3.png",
+      "/img/work/appmedik/appmedik-1.png",
+      "/img/work/appmedik/appmedik-2.png",
+      "/img/work/appmedik/appmedik-3.png",
     ],
 
     desc:
@@ -480,13 +482,13 @@ export const moreProjects = [
     year: "2023",
     accent: "red",
 
-    logo: "/img/pokedexapp.png",
-    img: "/img/pokedexapp.png",
+    logo: "/img/work/pokedex/pokedexapp.png",
+    img: "/img/work/pokedex/pokedexapp.png",
 
     shots: [
-      "/img/work/pokedex-1.png",
-      "/img/work/pokedex-2.png",
-      "/img/work/pokedex-3.png",
+      "/img/work/pokedex/pokedex-1.png",
+      "/img/work/pokedex/pokedex-2.png",
+      "/img/work/pokedex/pokedex-3.png",
     ],
 
     desc:
@@ -530,13 +532,13 @@ export const moreProjects = [
     year: "2025",
     accent: "yellow",
 
-    logo: "/img/smartparking.webp",
-    img: "/img/smartparking.webp",
+    logo: "/img/work/smartparking/smartparking.webp",
+    img: "/img/work/smartparking/smartparking.webp",
 
     shots: [
-      "/img/work/smartparking-1.png",
-      "/img/work/smartparking-2.png",
-      "/img/work/smartparking-3.png",
+      "/img/work/smartparking/smartparking-1.png",
+      "/img/work/smartparking/smartparking-2.png",
+      "/img/work/smartparking/smartparking-3.png",
     ],
 
     desc:
@@ -581,8 +583,8 @@ export const moreProjects = [
     year: "2023",
     accent: "android",
 
-    logo: "/img/crudandroid.webp",
-    img: "/img/crudandroid.webp",
+    logo: "/img/work/crudandroid/crudandroid.webp",
+    img: "/img/work/crudandroid/crudandroid.webp",
 
     shots: [],
 
@@ -622,8 +624,8 @@ export const moreProjects = [
     year: "2023",
     accent: "blue",
 
-    logo: "/img/daq.png",
-    img: "/img/daq.png",
+    logo: "/img/work/daq/daq.png",
+    img: "/img/work/daq/daq.png",
 
     shots: [],
 
@@ -664,8 +666,8 @@ export const moreProjects = [
     year: "2023",
     accent: "orange",
 
-    logo: "/img/Elzarape.webp",
-    img: "/img/Elzarape.webp",
+    logo: "/img/work/elzarape/Elzarape.webp",
+    img: "/img/work/elzarape/Elzarape.webp",
 
     shots: [],
 
@@ -707,14 +709,15 @@ export const moreProjects = [
     year: "2026",
     accent: "blue",
 
-    logo:
-      "/img/work/portfolio-logo.png",
+    logo: ASSETS.brandOnLight,
+    themedLogo: true,
 
     img:
-      "/img/work/portfolio-1.webp",
+      "/img/work/portfolio/portfolio-1.webp",
 
     shots: [
-      "/img/work/portfolio-hero.webp",
+      "/img/work/portfolio/portfolio-hero.webp",
+      ...PERSONAL_PHOTOS.map((photo) => photo.src),
     ],
 
     desc:

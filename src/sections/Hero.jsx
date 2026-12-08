@@ -14,7 +14,7 @@ export default function Hero({ onWork }) {
   const cv = es ? '/CV_GarciaHernandezJuanPablo.pdf' : '/Resume_GarciaHernandezJuanPablo.pdf';
   return <section className="jp-hero" aria-labelledby="hero-title">
     <div className="jp-hero-stage">
-    <div className="jp-hero-photo"><img src="/img/hero.jpg" alt="" fetchPriority="high" decoding="async"/></div>
+    <div className="jp-hero-photo"><img src="/img/about/hero.jpg" alt="" fetchPriority="high" decoding="async"/></div>
     <div className="jp-hero-shade" aria-hidden="true"/>
     <div className="jp-hero-inner">
       <div className="jp-hero-copy">

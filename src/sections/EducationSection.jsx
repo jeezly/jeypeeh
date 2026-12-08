@@ -416,7 +416,7 @@ export default function EducationSection() {
 
   const degrees = [
     {
-      logo: "/img/utl.png",
+      logo: "/img/education/utl.png",
       school: "Universidad Tecnológica de León",
       program: spanish
         ? "Ingeniería en Desarrollo y Gestión de Software"
@@ -443,7 +443,7 @@ export default function EducationSection() {
       tagColor: "border-sky-400 text-sky-500",
     },
     {
-      logo: "/img/utl.png",
+      logo: "/img/education/utl.png",
       school: "Universidad Tecnológica de León",
       program: spanish
         ? "TSU en Tecnologías de la Información — Desarrollo de Software Multiplataforma"
@@ -463,7 +463,7 @@ export default function EducationSection() {
       tagColor: "border-green-500 text-green-500",
     },
     {
-      logo: "/img/colegiohidalgo.png",
+      logo: "/img/education/colegiohidalgo.png",
       school: "Colegio Hidalgo de León",
       program: spanish
         ? "Bachillerato General — Área Físico-Matemática / Químico-Biológica"
@@ -494,7 +494,7 @@ export default function EducationSection() {
       credentialId: "F3UYRY5SNXNV",
       href:
         "https://www.coursera.org/account/accomplishments/verify/F3UYRY5SNXNV",
-      badge: "/img/coursera.png",
+      badge: "/img/education/coursera.png",
       status: "completed",
       rarity: "common",
       mobileCaption: "Google UX • Course 1",
@@ -521,7 +521,7 @@ export default function EducationSection() {
       credentialId: "D638VUJDDA9N",
       href:
         "https://www.coursera.org/account/accomplishments/verify/D638VUJDDA9N",
-      badge: "/img/coursera.png",
+      badge: "/img/education/coursera.png",
       status: "completed",
       rarity: "common",
       mobileCaption: "Google UX • Course 2",
@@ -548,7 +548,7 @@ export default function EducationSection() {
       credentialId: "28AS31DH2B7L",
       href:
         "https://www.coursera.org/account/accomplishments/verify/28AS31DH2B7L",
-      badge: "/img/coursera.png",
+      badge: "/img/education/coursera.png",
       status: "completed",
       rarity: "common",
       mobileCaption: "Google UX • Course 3",
@@ -574,7 +574,7 @@ export default function EducationSection() {
       credentialId:
         "313e1394-4544-42e0-9e03-964095da7dfe",
       expires: spanish ? "No expira" : "Does not expire",
-      badge: "/img/ccna-introduction-to-networks.png",
+      badge: "/img/education/ccna-introduction-to-networks.png",
       status: "completed",
       rarity: "rare",
       mobileCaption: "Cisco • CCNA Intro",
@@ -619,7 +619,7 @@ export default function EducationSection() {
         "c3153a3e-c3bc-44e4-a680-314f66f67283",
       expires: spanish ? "No expira" : "Does not expire",
       badge:
-        "/img/ccna-switching-routing-and-wireless-essentials.1.png",
+        "/img/education/ccna-switching-routing-and-wireless-essentials.1.png",
       status: "completed",
       rarity: "rare",
       mobileCaption: "Cisco • CCNA SRWE",
@@ -652,7 +652,7 @@ export default function EducationSection() {
       title: "NDG Linux Essentials",
       provider: "NDG / Cisco NetAcad",
       issued: spanish ? "Ago 2024" : "Aug 2024",
-      badge: "/img/linux.webp",
+      badge: "/img/skills/linux.webp",
       status: "completed",
       rarity: "uncommon",
       mobileCaption: "Linux Essentials",

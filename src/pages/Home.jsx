@@ -306,6 +306,9 @@ export default function Home({
     validInitialSection
   );
 
+  const [requestedProject, setRequestedProject] = useState(null);
+  const clearRequestedProject = useCallback(() => setRequestedProject(null), []);
+
   const active =
     homeTabs.find(
       (tab) =>
@@ -647,8 +650,10 @@ export default function Home({
   ======================================================= */
 
   const openSection = (
-    sectionKey
+    sectionKey,
+    projectId = null
   ) => {
+    setRequestedProject(sectionKey === "work" ? projectId : null);
     setActiveTab(
       sectionKey
     );
@@ -659,13 +664,13 @@ export default function Home({
           sectionKey
         );
 
-        selectorRef.current?.scrollIntoView(
-          {
-            behavior:
-              window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        // A featured-project request owns its scroll target inside Work.
+        if (!projectId || sectionKey !== "work") {
+          selectorRef.current?.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
             block: "start",
-          }
-        );
+          });
+        }
       }
     );
   };
@@ -1455,7 +1460,7 @@ export default function Home({
                   animate-section-enter
                 "
               >
-                {activeTab === "work" ? <WorkSection /> : <ActiveComponent />}
+                {activeTab === "work" ? <WorkSection requestedProject={requestedProject} onRequestHandled={clearRequestedProject} /> : <ActiveComponent />}
 
                 <div className="mt-12 flex justify-center">
                   <button
